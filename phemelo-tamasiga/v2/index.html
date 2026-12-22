@@ -108,7 +108,7 @@
   </nav>
 </dialog>
 
-<!-- Every picture on this page is drawn on this canvas by the same 222 lines. -->
+<!-- Every landscape on this page is drawn on this canvas by the same 222 lines. -->
 <canvas class="field" id="field" aria-hidden="true"></canvas>
 
 <!-- Where the flight is right now -->
@@ -124,8 +124,8 @@
 
 <!-- Opening -->
 <section class="hero" id="top" aria-labelledby="name" data-cue="face">
-  <div class="hero-art" id="portrait" role="img" aria-label="Portrait of Phemelo Tamasiga, drawn in engraved lines">
-    <img class="hero-still" src="assets/portrait-engraved.webp" alt="" loading="lazy">
+  <div class="hero-art" id="portrait">
+    <img class="shot" id="shot" src="assets/portrait-cutout.webp" width="1200" height="1500" alt="Portrait of Phemelo Tamasiga" fetchpriority="high">
   </div>
   <div class="hero-copy">
     <h1 id="name">Phemelo <br>Tamasiga</h1>
@@ -152,7 +152,6 @@
     </div>
     </div>
   </div>
-  <button class="photo-toggle" id="photo-toggle" type="button" aria-pressed="false"><span>See the photograph</span><span>Photo</span></button>
 </section>
 
 <!-- About. Notes sit in the margin on wide screens and open in place on small ones. -->

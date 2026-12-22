@@ -2,7 +2,7 @@
 
 Personal website of Phemelo Tamasiga. Plain HTML, CSS and JavaScript: no framework, no build step, nothing to install.
 
-The page opens in a power cut. Holding the button brings the current back, and 222 lines draw his portrait. As you scroll, the same lines become Africa and Europe at night, then the ground under one real power line, from the Inga dam in the DR Congo to the coalfields of Mpumalanga. Each stop is one of his three research questions, with a small model to play with.
+The page opens in a power cut, with his photograph in half-light and 222 lines lying level behind him like wires. Holding the button brings the light back. As you scroll, the lines become Africa and Europe at night, then the ground under one real power line, from the Inga dam in the DR Congo to the coalfields of Mpumalanga. No line is ever drawn over the photograph. Each stop is one of his three research questions, with a small model to play with.
 
 ## Files
 
@@ -14,9 +14,8 @@ assets/
   field.js               draws the lines on the graphics card (WebGL 2)
   models.js              the four playable models
   main.js                menu, publications, policy prints, career circuit, meter, copy buttons
-  maps.js                the portrait, terrain, night lights and route as data (generated)
-  portrait-cutout.webp   the photograph under the engraving
-  portrait-engraved.webp still picture for browsers without WebGL 2
+  maps.js                terrain, night lights and route as data (generated)
+  portrait-cutout.webp   the photograph without its background
   portrait.jpg           original photograph, offered as a download
   share.jpg              preview image when the link is shared
   fonts/                 Literata and Schibsted Grotesk, self-hosted (SIL Open Font License)
@@ -37,12 +36,14 @@ Everything visible is in `index.html`. Counts, wires, filters and citations are 
 
 **Change an assumption in a model.** They are at the top of `assets/models.js` and written out on the page under "How this is worked out". Change both.
 
+**Change the photograph.** Replace `assets/portrait-cutout.webp` (4:5, transparent background) and `assets/portrait.jpg` (the download). How dim it is during the power cut is set by `.dark .shot` in `assets/style.css`.
+
 **Add profile links.** ORCID, Google Scholar and LinkedIn are waiting in comments in the Contact section.
 
 **Change the address.** Replace `https://lascar-code.github.io/CRETEGI/phemelo-tamasiga/v2/` in the head of `index.html`.
 
 ## Good to know
 
-- Without WebGL 2 the page shows still pictures; without JavaScript it is a plain, complete page; with reduced motion there is no flight and no power cut.
+- Without WebGL 2 the landscapes are left out; without JavaScript it is a plain, complete page; with reduced motion there is no flight and no power cut.
 - Printing the page (or saving it as a PDF) gives a CV.
 - No cookies, no tracking, no requests to other servers. One entry in the browser's session storage remembers that the power is already on.

@@ -85,34 +85,13 @@
 
   /* ---- setting up -------------------------------------------------------------------- */
 
-  const hero = $("#top"), night = $("#research"), contact = $("#contact"), art = $("#portrait");
+  const hero = $("#top"), night = $("#research"), contact = $("#contact"), art = $("#portrait"), shot = $("#shot");
   const cues = $$("[data-cue]").map((el) => ({ el, name: el.dataset.cue, at: 0 })).filter((c) => VIEWS[c.name]);
   const sheets = $$(".paper"), about = $("#about");
   let solid = sheets;                     /* what covers the picture completely */
-  const box = { x: 0, y: 0, w: 1, h: 1 }, near = { ...box };
-  let foot = [0, 0, 0, 0], field, ids, view = {}, flying = false, nightTop = 0, contactTop = 0, heroH = 1, menuH = 64, homeY = 0;
+  let field, ids, view = {}, flying = false, nightTop = 0, contactTop = 0, shotTop = 0, shotLeft = 0, shotH = 1, menuH = 64, homeY = 0;
 
   const load = (src) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
-
-  /* Where the portrait sits: beside the text, or above it. */
-  const frame = () => {
-    const bar = menuH = $("#bar").offsetHeight;
-    if (beside) {
-      const text = Math.max(0, ...$$(".hero-lede, .hero-posts").map((e) => e.getBoundingClientRect().right));
-      const h = Math.max(H * 1.12, 640), w = h * .8;
-      Object.assign(box, { w, h, x: Math.min(Math.max(W - w * .985, text - w * .03), W - w * .735), y: bar * .55 });
-      const clear = Math.max(text, $(".essay").getBoundingClientRect().right);
-      foot = [H * 2, H * 3, clear - 10, clear + 150];
-    } else {
-      const tall = innerHeight < 480 ? innerHeight * .52 : clamp(Math.min(.56 * innerHeight, 1.12 * W), 330, 720), w = Math.min(W * 1.12, tall * 1.02);
-      root.style.setProperty("--art", tall.toFixed(0) + "px");
-      Object.assign(box, { w, h: w * 1.25, x: W / 2 - w * .455, y: bar * .7 + tall * .02 });
-      foot = [box.y + tall * .68, box.y + tall * .97, -9e3, -8e3];
-      const big = Math.max(W * 1.42, H * .74);
-      Object.assign(near, { w: big, h: big * 1.25, x: W / 2 - big * .455, y: H * .1 });
-    }
-    for (const k of ["x", "y", "w", "h"]) root.style.setProperty("--p" + k, box[k].toFixed(1) + "px");
-  };
 
   let sharp = 1;                          /* lowered if the device cannot keep up */
   const measure = () => {
@@ -122,12 +101,15 @@
     dpr = Math.min(devicePixelRatio || 1, 2, Math.sqrt(5.2e6 / (W * H))) * sharp;
     const w = Math.round(W * dpr), h = Math.round(H * dpr);
     if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
-    frame();
+    menuH = $("#bar").offsetHeight;
     solid = beside ? sheets : [about, ...sheets];
     const y = scrollY;
     nightTop = night.getBoundingClientRect().top + y;
     contactTop = contact.getBoundingClientRect().top + y;
-    heroH = hero.offsetHeight;
+    const held = shot.getBoundingClientRect();
+    shotTop = held.top + (beside ? 0 : y);
+    shotLeft = held.left;
+    shotH = held.height;
     const hut = $(".hut").getBoundingClientRect();
     homeY = hut.top + y + hut.height * 330 / 360;      /* the ground the last house stands on */
     for (const c of cues) {
@@ -147,8 +129,6 @@
   const power = { level: root.classList.contains("dark") ? 0 : 1, lit: !root.classList.contains("dark"), held: false, alone: false };
   const flood = { x: 0, y: 0, r: 0, from: 0, to: 0, began: -1, day: power.lit ? 1 : 0 };
   const touch = { x: 0, y: 0, on: 0, want: 0, moved: 0 };
-  const turn = { x: 0, y: 0, wx: 0, wy: 0 };
-  let photo = false;
 
   const flips = (list, x, y, speed) => list.forEach((el) => {
     const r = el.getBoundingClientRect();
@@ -166,7 +146,7 @@
     power.level = 1;
     const r = (hold.offsetParent ? hold : hero).getBoundingClientRect();
     const speed = spread(r.left + r.width / 2, clamp(r.top + r.height / 2, 0, H), now);
-    flips([...$$(".hero-under, #photo-toggle"), $("#bar")], flood.x, flood.y, speed);
+    flips([$(".hero-under"), $("#bar")], flood.x, flood.y, speed);
     /* an ink copy of the name, uncovered exactly as far as the light has reached */
     const name = $("#name");
     flood.twin = name.cloneNode(true);
@@ -193,36 +173,32 @@
     hold.addEventListener("click", (e) => { if (e.detail === 0 && !power.held) { power.alone = true; wake(); } });
   }
 
-  /* ---- the photograph ------------------------------------------------------------------------ */
+  /* ---- the photograph ------------------------------------------------------------------------
 
-  const toggle = $("#photo-toggle");
-  let shot;
-  const develop = async (on) => {
-    photo = on;
-    if (!shot) {                           /* fetched only when someone asks for it */
-      shot = new Image();
-      shot.className = "hero-shot";
-      shot.alt = "";
-      shot.src = "assets/portrait-cutout.webp";
-      art.append(shot);
-      try { await shot.decode(); } catch { /* it appears when it can */ }
-      void shot.offsetWidth;
-    }
-    root.classList.toggle("shows-photo", photo);
-    toggle.setAttribute("aria-pressed", on);
-    const [long, short] = toggle.children;
-    long.textContent = on ? "Back to the engraving" : "See the photograph";
-    short.textContent = on ? "Engraving" : "Photo";
-    wake();
+     Dim while the power is out, brighter with the current. On wide screens it stays beside the
+     text until the night rises over it. Below that edge a dark copy takes over, and that one
+     fades as the map appears. */
+
+  const dusky = shot.cloneNode();
+  dusky.removeAttribute("id");
+  dusky.alt = "";
+  dusky.className = "shot is-night";
+  shot.after(dusky);
+  const expose = () => {
+    once("level", power.lit ? "1" : power.level.toFixed(3), (v) => art.style.setProperty("--level", v));
+    const edge = beside ? nightTop - scrollY : 1e5, left = view.scene === 0 ? (view.next === 1 ? 1 - clamp(view.t / .4) : 1) : 0;
+    once("cut", edge < shotTop + shotH ? Math.max(0, Math.round(shotTop + shotH - edge)) : 0, (v) => { shot.style.clipPath = v ? `inset(0 0 ${v}px)` : ""; shot.style.visibility = v >= shotH ? "hidden" : ""; });
+    once("dusk", edge < H && left > 0 ? Math.max(0, Math.round(edge - shotTop)) + " " + left.toFixed(2) : "", (v) => {
+      const [from, seen] = v.split(" ");
+      dusky.style.visibility = v ? "visible" : "";
+      if (v) { dusky.style.clipPath = `inset(${from}px 0 0)`; dusky.style.opacity = seen; }
+    });
   };
-  toggle?.addEventListener("click", () => develop(!photo));
 
   /* ---- pointer ---------------------------------------------------------------------------------- */
 
-  const fine = matchMedia("(hover: hover) and (pointer: fine)");
   addEventListener("pointermove", (e) => {
     touch.x = e.clientX; touch.y = e.clientY; touch.want = 1; touch.moved = performance.now();
-    if (e.pointerType === "mouse") { turn.wx = (e.clientX / W - .5) * .17; turn.wy = (e.clientY / H - .5) * .05; }
     if (picking() && e.pointerType === "mouse") pick(e.clientX, e.clientY, e.target);
     wake();
   }, { passive: true });
@@ -314,14 +290,13 @@
     const base = past ? [-9, 0, homeDay, .5] : edge > -2 ? [edge * dpr, flood.day, 0, .5] : [-9, 0, 0, .5];
     v.day = (px, py) => Math.max(py * dpr < base[0] ? base[1] : base[2], Math.hypot(px - sun[0], py - sun[1]) < sun[2] ? 1 : 0);
 
-    /* on small screens the picture scrolls away with the opening, then waits for the night */
-    const again = !beside && y >= heroH, rise = !beside && !again ? -y : 0, b = again ? near : box, f = again ? [H * 2, H * 3, foot[2], foot[3]] : foot;
     const s = {
       uView: [canvas.width, canvas.height], uPx: dpr, uTime: calm.matches ? 0 : (now / 1000) % 1000,
       uA: A.scene, uB: B.scene, uT: same ? 0 : A.scene === 0 ? clamp(t * 1.04) : clamp((t - .28) / .68),
-      uBox: [b.x * dpr, (b.y + rise) * dpr, b.w * dpr, b.h * dpr],
-      uFoot: [(f[0] + rise) * dpr, (f[1] + rise) * dpr, f[2] * dpr, f[3] * dpr],
-      uTurn: [turn.x, turn.y], uPower: power.level, uShape: 1,
+      uPower: power.level,
+      /* no line may show through him: on small screens he fades out above his name, on wide ones at the sleeve */
+      uRest: beside || y > nightTop - H ? [1e6, 2e6] : [(shotTop + shotH * .34) * dpr, (shotTop + shotH * .47) * dpr],
+      uBody: beside ? [shotLeft * dpr, (shotTop + shotH * .6) * dpr] : [1e6, 1e6],
       uTouch: [touch.x * dpr, touch.y * dpr, touch.on * (1 - clamp(power.level * 3))],
       uEdge: base, uSun: [sun[0] * dpr, sun[1] * dpr, sun[2] * dpr, 1],
       uVP: look ? look.m : new Float32Array(16),
@@ -359,7 +334,7 @@
   const once = (key, value, fn) => { if (was[key] !== value) { was[key] = value; fn(value); } };
 
   const follow = () => {
-    if (photo && scrollY > nightTop - innerHeight * (beside ? .9 : 1.6)) develop(false);
+    expose();
     const over = solid.find((el) => { const r = el.getBoundingClientRect(); return r.top <= 30 && r.bottom > 30; });
     once("bar", over ? "paper" : view.day(W * .8, 30) ? "sky" : "ink", (v) => { bar.dataset.over = v; });
     flying = (view.scene === 2 || (view.next === 2 && view.t > .93)) && scrollY < contactTop - innerHeight;
@@ -447,10 +422,6 @@
       if (t >= 1) { if (flood.home) homeDay = closing ? 0 : 1; else flood.day = 1; flood.began = -1; flood.r = 0; }
     }
     touch.on += ((performance.now() - touch.moved < 1400 ? touch.want : 0) - touch.on) * (1 - Math.exp(-dt * 6));
-    const sway = calm.matches || photo ? 0 : 1, scrolled = clamp(scrollY / (H * 1.6));
-    const tx = sway * ((fine.matches && touch.moved ? turn.wx : Math.sin(now / 1900) * .055) + scrolled * .05), ty = sway * (fine.matches ? turn.wy : 0);
-    turn.x += (tx - turn.x) * (1 - Math.exp(-dt * 4));
-    turn.y += (ty - turn.y) * (1 - Math.exp(-dt * 4));
 
     field.draw(compose(now, dt));
     follow();

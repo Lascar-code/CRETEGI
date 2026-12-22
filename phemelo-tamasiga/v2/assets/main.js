@@ -50,6 +50,7 @@
       let here = -1;
       sections.forEach((s, i) => { if (s.getBoundingClientRect().top <= innerHeight * 0.4) here = i; });
       links.forEach((l, i) => (i === here ? l.setAttribute("aria-current", "true") : l.removeAttribute("aria-current")));
+      bar.classList.toggle("is-moving", y > 12);
       bar.classList.toggle("is-past", y > innerHeight * 0.55);
     });
     const menu = $("#menu");

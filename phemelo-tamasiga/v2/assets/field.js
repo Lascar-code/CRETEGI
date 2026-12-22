@@ -1,8 +1,8 @@
 /* The line field.
 
-   Everything drawn on this site is drawn by one set of 222 lines. They are his face, then
-   the African continent at night, then the ground under a power line. This file knows how
-   to draw them; journey.js decides what they are at any moment.
+   Everything drawn on this site is drawn by one set of 222 lines. They lie level, like wires,
+   while the power is out. Then they are the African continent at night, then the ground under
+   a power line. This file knows how to draw them; journey.js decides what they are at any moment.
 
    Ribbons are built in the vertex shader from two numbers (which line, how far along it),
    so there is no geometry to download and nothing to update when a shape changes. */
@@ -79,14 +79,12 @@
   }`;
 
   const SHAPES = `
-  uniform sampler2D tTone, tGlow, tForm;
   uniform int uA, uB;           /* which figure, and which one it is turning into */
   uniform float uT;
-  uniform vec4 uBox;            /* the portrait: left, top, width, height */
-  uniform vec4 uFoot;           /* it fades out between these heights; lines clear the text left of these widths */
-  uniform vec2 uTurn;           /* how far the head is turned */
-  uniform float uPower, uShape; /* the current arriving; how much of the face stands up */
-  uniform vec3 uTouch;
+  uniform float uPower;         /* the current coming back, 0 to 1 */
+  uniform vec3 uTouch;          /* lines stir near the pointer: x, y, how much */
+  uniform vec2 uRest;           /* resting lines fade out between these heights */
+  uniform vec2 uBody;           /* and stop at his sleeve: left edge of the photograph, height of the shoulder */
   uniform float uMapUp, uMapSeen, uPick;
   uniform float uFrom;          /* first visible kilometre of the flight */
   uniform float uSide, uWide;   /* half width of the view: per km of distance, and to begin with */
@@ -94,46 +92,24 @@
 
   struct Pt { vec4 at; float wide; float seen; float lamp; vec2 world; float row; };
 
-  Pt portrait(float u, int i) {
-    float n = float(i), pitch = uBox.w / N, line = N - 1.0 - n;
-    float y0 = uBox.y + (line + 0.5) * pitch;
-    float a = -40.0 * uPx, d = uView.x + 40.0 * uPx, b = max(uBox.x, a + 1.0), c = min(uBox.x + uBox.z, d - 1.0);
-    float x = u < 0.08 ? mix(a, b, u / 0.08) : u > 0.92 ? mix(c, d, (u - 0.92) / 0.08) : mix(b, c, (u - 0.08) / 0.84);
-    bool major = mod(line, 3.0) < 0.5;
-
-    /* the current climbs from the thumb to the eyes */
+  /* At rest the lines are level, like wires, and only every third one is seen. When the
+     current comes back it climbs through them. By day there are none. */
+  Pt rest(float u, int i) {
+    float n = float(i), pitch = uView.y * 1.02 / N, line = N - 1.0 - n;
+    float x = mix(-40.0 * uPx, uView.x + 40.0 * uPx, u), y0 = (line + 0.5) * pitch;
     float foot = clamp((uView.y - y0) / uView.y, 0.0, 1.0);
     float live = ease(0.0, 1.0, (uPower * 1.55 - foot) / 0.55);
     float near = uTouch.z * (1.0 - ease(0.0, 0.24 * max(uView.x, uView.y), distance(vec2(x, y0), uTouch.xy)));
     live = max(live, near * 0.62);
-
-    vec2 uv = vec2((x - uBox.x) / uBox.z, (y0 - uBox.y) / uBox.w);
-    vec2 e = clamp(uv, 0.0, 1.0), px = 0.5 / vec2(240.0, 300.0);
-    float form = 0.25 * (textureLod(tForm, e + px, 0.0).r + textureLod(tForm, e - px, 0.0).r
-                       + textureLod(tForm, e + vec2(px.x, -px.y), 0.0).r + textureLod(tForm, e + vec2(-px.x, px.y), 0.0).r);
-    form *= ease(-0.3, 0.02, uv.x) * (1.0 - ease(0.98, 1.3, uv.x));
-    float stand = live * uShape;
-    float y = y0 + 0.034 * uBox.z * form * stand;
     float stir = live * (1.0 - live) * 4.0;
-    y += stir * 3.4 * pitch * sin(x / uView.x * 40.0 + n * 0.11 - uTime * 15.0);
-
-    vec2 at = vec2((x - uBox.x) / uBox.z, (y - uBox.y) / uBox.w);
-    float in1 = step(0.0, at.x) * step(at.x, 1.0) * step(0.0, at.y) * step(at.y, 1.0);
-    float tone = textureLod(tTone, at, 0.0).r, glow = textureLod(tGlow, at, 0.0).r;
-    float day = ground(vec2(x, y));
-    float fall = 1.0 - ease(uFoot.x, uFoot.y, y);
-    float cover = mix(glow * 0.94, tone, day) * in1 * stand * fall;
-
-    x += form * uTurn.x * uBox.z * stand;
-    y += form * uTurn.y * uBox.z * stand;
-
-    float clear = ease(uFoot.z, uFoot.w, x);
-    float hair = major ? mix(0.26, mix(0.34, 0.5, day) * clear, ease(0.0, 0.6, uPower)) * mix(1.0, fall, day) : 0.0;
+    float y = y0 + stir * 3.4 * pitch * sin(x / uView.x * 40.0 + n * 0.11 - uTime * 15.0);
+    bool major = mod(line, 3.0) < 0.5;
     Pt p;
-    p.wide = max(cover * pitch, major ? 0.8 * uPx : 0.0);
-    p.seen = max(clamp(cover * 7.0, 0.0, 1.0), hair);
+    p.wide = major ? 0.8 * uPx : 0.0;
+    p.seen = major ? mix(0.26, 0.34, ease(0.0, 0.6, uPower)) * (1.0 - ground(vec2(x, y))) * (1.0 - ease(uRest.x, uRest.y, y0)) : 0.0;
+    p.seen *= 1.0 - ease(uBody.y - 30.0 * uPx, uBody.y + 20.0 * uPx, y0) * ease(uBody.x - 150.0 * uPx, uBody.x, x);
     p.at = vec4(x / uView.x * 2.0 - 1.0, 1.0 - y / uView.y * 2.0, 0.0, 1.0);
-    p.lamp = stir * 0.75 * (1.0 - day);
+    p.lamp = stir * 0.75;
     p.world = vec2(9.0);
     p.row = 0.0;
     return p;
@@ -204,7 +180,7 @@
   Pt figure(int id, float u, int i) {
     if (id == 1) return continent(u, i);
     if (id == 2) return corridor(u, i);
-    return portrait(u, i);
+    return rest(u, i);
   }
 
   /* From the map to the ground. The rows of the map go out one by one, and each of them
@@ -588,7 +564,7 @@
     };
 
     /* textures */
-    const units = { tTone: 0, tGlow: 1, tForm: 2, tHeight: 3, tLand: 4, tLights: 5, tRoute: 6, tIds: 7 };
+    const units = { tHeight: 0, tLand: 1, tLights: 2, tRoute: 3, tIds: 4 };
     /* Kept as half floats although the pictures have 8 bits: some chips blend 8-bit pictures in
        8 bits, and then hills come out in steps. */
     const picture = (unit, img, near) => {
@@ -604,7 +580,7 @@
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
     };
-    for (const [name, key] of [["tTone", "tone"], ["tGlow", "glow"], ["tForm", "form"], ["tHeight", "height"], ["tLand", "land"], ["tLights", "lights"]]) picture(units[name], maps[key]);
+    for (const [name, key] of [["tHeight", "height"], ["tLand", "land"], ["tLights", "lights"]]) picture(units[name], maps[key]);
     picture(units.tIds, maps.ids, true);
     gl.activeTexture(gl.TEXTURE0 + units.tRoute);
     gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
