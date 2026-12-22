@@ -33,6 +33,10 @@ def ffmpeg(*args, text=True):
     return p.stderr.decode("utf-8", "replace") if text else p.stdout
 
 
+def read_json(path):
+    return json.loads(path.read_text(encoding="utf-8-sig"))
+
+
 def tc(seconds):
     ms = round(max(0.0, seconds) * 1000)
     return f"{ms // 3600000:02}:{ms // 60000 % 60:02}:{ms // 1000 % 60:02}.{ms % 1000:03}"
@@ -106,7 +110,7 @@ def listen(video, work, terms):
             for w in found:
                 w["start"], w["end"] = round(w["start"] + a / RATE, 3), round(w["end"] + a / RATE, 3)
             part.write_text(json.dumps(found), encoding="utf-8")
-        words += json.loads(part.read_text(encoding="utf-8"))
+        words += read_json(part)
         print(f"heard up to {tc(b / RATE)} of {tc(len(audio) / RATE)}", flush=True)
     number_sentences(words)
     (work / "words.json").write_text(json.dumps(words), encoding="utf-8")
@@ -191,23 +195,35 @@ def quiet_gap(level, low, high):
     return (a + i) / 100, (a + i) / 100, float(speech - smooth[i])
 
 
+def find(words, sentence, phrase, first):
+    """Position of a clip's first or last word: a whole sentence, or the point inside it where a phrase begins or ends."""
+    at = [i for i, w in enumerate(words) if f"S{w['s']:04}" == sentence]
+    if not at:
+        sys.exit(f"There is no sentence {sentence}.")
+    if not phrase:
+        return at[0] if first else at[-1]
+    want = [plain(x) for x in phrase.split()]
+    for i in at[:len(at) - len(want) + 1]:
+        if [plain(w["w"]) for w in words[i:i + len(want)]] == want:
+            return i if first else i + len(want) - 1
+    sys.exit(f"\"{phrase}\" is not in {sentence}.")
+
+
 def plan(video, work):
     """Turn the chosen sentences into exact times, each in the silence between two sentences."""
-    words, chosen = json.loads((work / "words.json").read_text(encoding="utf-8")), json.loads(
-        (work / "clips.json").read_text(encoding="utf-8"))
-    S, info = sentences(words), probe(video)
-    keys, level, out = list(S), levels(sound(video)), []
-    for c in chosen:
-        i, j = keys.index(c["from"]), keys.index(c["to"])
-        before = S[keys[i - 1]]["end"] if i else 0.0
-        after = S[keys[j + 1]]["start"] if j + 1 < len(keys) else info["length"]
-        a, b, clear_in = quiet_gap(level, before - 0.1, S[c["from"]]["start"] + 0.1)
+    words, info, out = read_json(work / "words.json"), probe(video), []
+    level = levels(sound(video))
+    for c in read_json(work / "clips.json"):
+        i, j = find(words, c["from"], c.get("starts_with"), first=True), find(words, c["to"], c.get("ends_with"), first=False)
+        before = words[i - 1]["end"] if i else 0.0
+        after = words[j + 1]["start"] if j + 1 < len(words) else info["length"]
+        a, b, clear_in = quiet_gap(level, before - 0.1, words[i]["start"] + 0.1)
         start = max(a, b - 0.20)
-        a, b, clear_out = quiet_gap(level, S[c["to"]]["end"] - 0.1, after + 0.1)
+        a, b, clear_out = quiet_gap(level, words[j]["end"] - 0.1, after + 0.1)
         end = min(a + 0.45, max(a, b - 0.06))
         start, length = round(start * info["fps"]) / info["fps"], round((end - start) * info["fps"]) / info["fps"]
-        text = " ".join(" ".join(S[k]["words"]) for k in keys[i:j + 1])
-        problems = []
+        text = " ".join(w["w"] for w in words[i:j + 1])
+        problems = [] if j > i else ["ends before it starts"]
         if c["id"][0] == "H" and not 45 <= length <= 90:
             problems.append(f"{length:.1f} s long; a highlight must run 45 to 90 s")
         for clear, where in ((clear_in, "before the first word"), (clear_out, "after the last word")):
@@ -235,10 +251,12 @@ def cut(video, work, only):
     clips, info = plan(video, work)
     for c in clips:
         print(f"{c['id']}  {tc(c['start'])} to {tc(c['end'])}  {c['length']:6.1f} s  {'; '.join(c['problems'])}", flush=True)
-    if any("highlight must run" in x for c in clips for x in c["problems"]):
+    if any("must run" in x or "before it starts" in x for c in clips for x in c["problems"]):
         sys.exit("Nothing was cut: change the sentences chosen for the clips marked above.")
+    if not (work / "report.json").exists():
+        sys.exit("Nothing was cut: write _work/report.json first.")
     root, model, original = work.parent, speech_model(work), sound(video)
-    done = json.loads((work / "checks.json").read_text(encoding="utf-8")) if (work / "checks.json").exists() else {}
+    done = read_json(work / "checks.json") if (work / "checks.json").exists() else {}
     for c in clips:
         out, key = root / c["file"], [c["file"], c["start"], c["length"]]
         if (only and c["id"] not in only) or (not only and out.exists() and done.get(c["id"], {}).get("key") == key):
@@ -310,6 +328,13 @@ def still(path, t):
 
 # ---------------------------------------------------------------- the list and the report
 
+def save(document, path):
+    try:
+        document.save(path)
+    except PermissionError:
+        sys.exit(f"{path.name} is open in Word. Close it, then run the same command again; finished clips are kept.")
+
+
 def write_documents(video, work, clips, info, done, same):
     from docx import Document
     from docx.enum.section import WD_ORIENT
@@ -345,9 +370,9 @@ def write_documents(video, work, clips, info, done, same):
         table(d, ["Clip", "Start", "End", "Length", "Title", "What it covers"],
               [[c["id"], tc(c["start"])[:-1], tc(c["end"])[:-1], minutes(c["length"]), c["title"], c["about"]] for c in group],
               [1.4, 2.7, 2.7, 1.7, 6.5, 11.1])
-    d.save(work.parent / "Clip list.docx")
+    save(d, work.parent / "Clip list.docx")
 
-    notes = json.loads((work / "report.json").read_text(encoding="utf-8"))
+    notes = read_json(work / "report.json")
     d = new("Review and checks")
     for heading, text in notes["sections"]:
         d.add_heading(heading, 1)
@@ -362,7 +387,7 @@ def write_documents(video, work, clips, info, done, same):
     results = {c["id"]: {n: ok for n, ok, _ in done[c["id"]]["checks"]} for c in clips}
     table(d, ["Check", "Passed", "Not passed"], [[n, f"{sum(r[n] for r in results.values())} of {len(clips)}",
                                                  ", ".join(i for i, r in results.items() if not r[n]) or "none"] for n in names], [15, 3, 8.1])
-    d.save(work.parent / "Report.docx")
+    save(d, work.parent / "Report.docx")
     print("Wrote Clip list.docx and Report.docx", flush=True)
 
 
@@ -374,7 +399,9 @@ if __name__ == "__main__":
     p.add_argument("video", type=Path)
     p.add_argument("times", nargs="*", help="look: moments in the video. cut: only these clips, for example H01 Q03")
     p.add_argument("--terms", default="")
+    p.add_argument("--model", default=MODEL, help="small.en needs a third of the memory and is less accurate")
     o = p.parse_args()
+    MODEL = o.model
     folder = o.video.absolute().parent / "_work"
     folder.mkdir(exist_ok=True)
     if o.step == "listen":

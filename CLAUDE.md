@@ -16,11 +16,13 @@ documents or services unless the user asks for them.
 
 1. Tools, once per computer, inside `_work` next to the video: `python -m venv _work\tools`, then with that Python
    `pip install faster-whisper==1.2.1 imageio-ffmpeg==0.8.2 pillow python-docx numpy`. The first `listen` downloads a 1.6 GB
-   speech model into `_work\model`. Tell the user before downloading.
+   speech model into `_work\model`. Tell the user before downloading. If Windows reports a missing DLL, add `msvc-runtime` the
+   same way. If memory runs out, `--model small.en` needs a third of it and is less accurate.
 2. `clips.py listen VIDEO --terms "names, terms"` writes `_work\transcript.txt`. Run it in the background; it resumes if stopped.
 3. Read the whole transcript, first sentence to last. Look into every `CHECK` line. List every question the interviewer asks.
 4. Write `_work\clips.json`: `[{"id": "H01", "from": "S0014", "to": "S0022", "title": "...", "about": "..."}]`. `H` is a
    highlight, `Q` a complete exchange, numbered in the order of the interview. Choose by sentence number, never by typed time.
+   To cut inside a long sentence, add `"starts_with": "a few words"` or `"ends_with": "a few words"`.
 5. `clips.py look VIDEO 00:12:00 ...` makes `_work\frames.jpg`. Look at the start, middle and end of every clip.
 6. Write `_work\report.json`: `{"sections": [["Heading", "text or list"]], "questions": [["00:01:10", "Question", "Q01, H02"]]}`.
    Include every question, also those not used, with the reason.
@@ -28,6 +30,7 @@ documents or services unless the user asks for them.
 
 ## Rules
 
+- Many episodes open with a teaser made of later moments. Take clips from the interview itself, not from the teaser.
 - Read a minute on each side of every clip. If the guest goes on to qualify the point, include that or drop the clip.
 - A clip is finished when every check says it passed. If one fails, fix the cut or tell the user.
 - You cannot hear or watch video. Say so plainly, and ask the user to watch each clip with sound.
