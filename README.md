@@ -18,4 +18,4 @@ On github.com, open this repository and go to Settings, then Pages. Under "Build
 
 ## Add a version
 
-Copy the newest folder, for example `v2` to `v3`, and work on the copy. Then add a block for it at the top of `phemelo-tamasiga/index.html`. Earlier versions stay as they are and keep their addresses. The tags `website-v1` and `website-v2` mark the state in which each version was finished.
+Copy the newest folder, for example `v2` to `v3`, and work on the copy. Then add a block for it at the top of `phemelo-tamasiga/index.html`. Earlier versions stay as they are and keep their addresses.
