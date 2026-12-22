@@ -7,7 +7,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import date
 
 from . import tracker
-from .common import FONTS, Episode, Stop, run, secs, workspace
+from .common import FONTS, Episode, Stop, ffmpeg, secs, workspace
 
 
 def check(_):
@@ -20,13 +20,10 @@ def check(_):
         print(f"{'ok  ' if ok else 'FIX '} {text}" + (f"\n       {fix}" if not ok and fix else ""))
 
     print(f"     {platform.system()} {platform.release()}, {platform.machine()}, Python {platform.python_version()}")
-    for tool in ("ffmpeg", "ffprobe"):
-        line(shutil.which(tool), tool, "Install FFmpeg. Mac: brew install ffmpeg-full. Windows: winget install Gyan.FFmpeg")
-    if shutil.which("ffmpeg"):
-        have = run(["ffmpeg", "-hide_banner", "-filters"]).stdout + run(["ffmpeg", "-hide_banner", "-encoders"]).stdout
-        for name, use in (("ass", "draws subtitles"), ("ebur128", "measures loudness"), ("alimiter", "limits peaks"),
-                          ("libx264", "writes MP4"), ("zscale", "converts HDR footage")):
-            line(f" {name} " in have, f"FFmpeg {name}: {use}", "This FFmpeg build is too small; use the build named above.")
+    have = ffmpeg("-filters").stdout + ffmpeg("-encoders").stdout
+    for name, use in (("ass", "draws subtitles"), ("ebur128", "measures loudness"), ("alimiter", "limits peaks"),
+                      ("libx264", "writes MP4"), ("zscale", "converts HDR footage")):
+        line(f" {name} " in have, f"FFmpeg {name}: {use}", "Run: uv sync --extra speech --reinstall-package imageio-ffmpeg")
     line(len(list(FONTS.glob("*.ttf"))) >= 6, "CRETEGI typefaces")
     free = shutil.disk_usage(workspace()).free / 1e9
     line(free > 30, f"{free:.0f} GB free in {workspace()}", "Free at least 30 GB, plus the size of the recording.")
@@ -154,7 +151,8 @@ def cut(a):
 
 def verify(a):
     from .plan import approved
-    from .quality import REVIEW, verify as go
+    from .quality import REVIEW
+    from .quality import verify as go
     ep = Episode(a.episode)
     failed = False
     for clip in approved(ep, [c.upper() for c in a.clips]):

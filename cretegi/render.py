@@ -7,7 +7,7 @@ from fractions import Fraction
 from PIL import Image, ImageColor, ImageDraw, ImageFont
 
 from . import subtitles
-from .common import CONFIG, FONTS, HIGHLIGHT, REPO, Stop, run
+from .common import CONFIG, FONTS, HIGHLIGHT, REPO, Stop, ffmpeg
 from .transcript import words as corrected_words
 
 ORG, EDIT, SUBS = CONFIG["organisation"], CONFIG["edit"], CONFIG["subtitles"]
@@ -142,11 +142,10 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 
 def loudness(path, start=None, length=None, track=0, before=""):
     """Integrated loudness (LUFS) and true peak (dBTP)."""
-    args = ["ffmpeg", "-hide_banner", "-nostats"]
-    args += ["-ss", f"{start:.3f}"] if start is not None else []
+    args = ["-ss", f"{start:.3f}"] if start is not None else []
     args += ["-t", f"{length:.3f}"] if length is not None else []
-    err = run(args + ["-i", path, "-map", f"0:a:{track}", "-af", f"{before}ebur128=peak=true:framelog=quiet",
-                      "-f", "null", "-"]).stderr
+    err = ffmpeg(*args, "-i", path, "-map", f"0:a:{track}", "-af", f"{before}ebur128=peak=true:framelog=quiet",
+                 "-f", "null", "-").stderr
     end = err[err.rfind("Summary:"):]
     level, peak = re.search(r"I:\s+(-?[\d.]+) LUFS", end), re.search(r"Peak:\s+(-?[\d.]+|-inf) dBFS", end)
     return float(level[1]), float(peak[1])
@@ -181,11 +180,24 @@ def balance(ep, clip, ws, before):
     return f"volume='1+{10 ** (lift / 20) - 1:.4f}*min(1,{ramps})':eval=frame,", round(lift, 1)
 
 
+def missing_letters(text):
+    """Letters the CRETEGI typefaces cannot draw. They would appear on screen as empty boxes."""
+    lost = set()
+    for name in ("Sans-SemiBold", "Serif-SemiBold"):
+        face = font(name, 40)
+        blank = bytes(face.getmask("\uffff"))
+        lost |= {ch for ch in text if not ch.isspace() and bytes(face.getmask(ch)) == blank}
+    return "".join(sorted(lost))
+
+
 def cut(ep, clip):
     """Render one approved clip into the work folder. Nothing is delivered until it passes the checks."""
     info, highlight = ep.info, clip["category"] == HIGHLIGHT
     if not info["guest"]:
         raise Stop("Add the guest's name and title first: cretegi guest")
+    lost = missing_letters(clip["title"] + info["guest"] + info["role"])
+    if lost:
+        raise Stop(f"The CRETEGI typeface has no {' '.join(lost)}. Ask the user how to write that name or title without it.")
     fps, start, length, card = Fraction(info["fps"]), clip["start"], clip["length"], EDIT["end_card_s"]
     work = ep.folder("work") / "render" / clip["file"]
     work.mkdir(parents=True, exist_ok=True)
@@ -236,13 +248,13 @@ def cut(ep, clip):
              f"afade=t=in:d=0.03,afade=t=out:st={length - 0.05:.3f}:d=0.05,apad=whole_dur={length + card:.3f}[ao]")
     (work / "filters.txt").write_text(video + sound, encoding="utf-8")
 
-    p = run(["ffmpeg", "-hide_banner", "-nostats", "-y", "-ss", f"{start:.3f}", "-t", f"{length:.3f}",
-             "-i", ep.original.resolve(), *extra, "-filter_complex", video + sound, "-map", "[vo]", "-map", "[ao]",
-             "-r", fps, "-c:v", "libx264", "-preset", "medium", "-crf", EDIT["crf"], "-profile:v", "high",
-             "-maxrate", f"{EDIT['max_bitrate_mbps']}M", "-bufsize", f"{2 * EDIT['max_bitrate_mbps']}M",
-             "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", "-color_range", "tv",
-             "-c:a", "aac", "-b:a", "192k", "-ar", 48000, "-ac", 2, "-movflags", "+faststart",
-             "-t", f"{length + card:.3f}", "clip.mp4"], cwd=work)
+    p = ffmpeg("-y", "-ss", f"{start:.3f}", "-t", f"{length:.3f}", "-i", ep.original.resolve(), *extra,
+               "-filter_complex", video + sound, "-map", "[vo]", "-map", "[ao]",
+               "-r", fps, "-c:v", "libx264", "-preset", "medium", "-crf", EDIT["crf"], "-profile:v", "high",
+               "-maxrate", f"{EDIT['max_bitrate_mbps']}M", "-bufsize", f"{2 * EDIT['max_bitrate_mbps']}M",
+               "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", "-color_range", "tv",
+               "-c:a", "aac", "-b:a", "192k", "-ar", 48000, "-ac", 2, "-movflags", "+faststart",
+               "-t", f"{length + card:.3f}", "clip.mp4", cwd=work)
     used = set(re.findall(r"fontselect: .*?-> ([^,\s]+)", p.stderr))
     facts = dict(file=clip["file"], start=start, length=length, source_lufs=level, gain_db=round(gain, 1),
                  limited_db=round(limited, 1), lifted_db=lift, subtitles=len(cues), fonts=sorted(used))

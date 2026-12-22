@@ -24,16 +24,16 @@ session can pick up where the last one stopped. Working files are in the episode
 |---|---|
 | `check` | Confirm the computer is ready. |
 | `new EP01 "Title" --video PATH --guest "Name" --role "Title, organisation" --terms "names, terms"` | Take in the recording. Pass on any note it prints. Put names the recogniser may miss in `--terms`. |
-| `listen EP01` | Transcribe. Long: run it in the background. It saves every ten minutes and resumes if interrupted. |
+| `listen EP01` | Transcribe. Long: run it in the background. It saves every ten minutes and resumes if interrupted. `--again` starts over and renumbers every sentence. |
 | Read `transcript.txt` | Read all of it, in parts, to the last sentence. Look into every `CHECK` line at the top. |
 | `voices EP01 --interviewer A --guest B` | Name the voices. Confirm with `look` that the right person is speaking. |
 | `speaker EP01 S0031 S0033 --role guest` | Correct sentences given to the wrong person. |
-| `corrections.json`, then `transcript EP01` | Fix misheard words, above all names, numbers and technical terms. Words marked ‹like this› are uncertain. If you are not sure, ask the user; do not guess. |
+| `corrections.json`, then `transcript EP01` | Fix misheard words, above all names, numbers and technical terms, and full stops in the wrong place, because subtitles break at them. Words marked ‹like this› are uncertain. If you are not sure, ask the user; do not guess. |
 | `exchanges.json`, then `map EP01` | Divide the whole interview into blocks. It must report complete coverage. |
 | `look EP01 00:12:00 00:13:30` | Make a sheet of still frames, and view it, for every candidate clip. |
 | `clips.json`, then `plan EP01` | Propose clips. Fix every `PROBLEM`. This writes the editorial report, captions and tracker rows. |
 | **The user chooses** | Show the list (below) and stop. |
-| `approve EP01 H01 Q02` | Record their choice. Changing a cut or title afterwards cancels it, so ask again. |
+| `approve EP01 H01 Q02` | Record their choice. The app asks them to confirm this command every time. Changing a cut or title afterwards cancels it, so ask again. |
 | `cut EP01` | Export the approved clips. |
 | `verify EP01` | Measure every file. A different speech model listens to each one. |
 | `reviews.json`, then `finish EP01` | Record your own review. Clips that passed everything are delivered; others are held back. |
@@ -111,13 +111,14 @@ the clip does not make.
 
 ## Setting up a computer
 
-1. Install [uv](https://docs.astral.sh/uv/) and FFmpeg after the user agrees. Mac: `brew install uv ffmpeg-full`, then put
-   `$(brew --prefix ffmpeg-full)/bin` first on the PATH. Windows: `winget install astral-sh.uv Gyan.FFmpeg`.
-2. `uv sync --extra speech`, then `uv run cretegi check`.
+1. Get this repository onto the computer with `git clone`, or as a ZIP from GitHub if git is missing. Then install
+   [uv](https://docs.astral.sh/uv/getting-started/installation/) after the user agrees. No administrator password is needed.
+2. `uv sync --extra speech`, then `uv run cretegi check`. This installs everything else, FFmpeg included.
 3. NVIDIA graphics card on Windows: add PyTorch's CUDA 12.8 index for `torch` and `torchaudio` 2.8.0 in `pyproject.toml`
    and sync again. The standard Windows package uses the processor only.
 4. Intel Macs and Windows on ARM cannot install the speech stage. Say so before doing anything else.
-5. The first `listen` downloads the speech models from huggingface.co and download.pytorch.org.
+5. The first `listen` downloads about 5 GB of speech models from Hugging Face and PyTorch. Allow 10 GB of free space beyond
+   the recording.
 
 No account or token is needed. If the voices are poorly separated on a recording, a free Hugging Face token (`HF_TOKEN`)
 switches to a stronger model, whose terms the user accepts on its page (`pyannote/speaker-diarization-community-1`).

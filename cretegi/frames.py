@@ -5,11 +5,11 @@ from io import BytesIO
 
 from PIL import Image, ImageDraw, ImageFont
 
-from .common import FONTS, Stop, tc
+from .common import FFMPEG, FONTS, Stop, tc
 
 
 def grab(path, t, width=480):
-    p = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{t:.3f}", "-i", str(path), "-frames:v", "1", "-vf",
+    p = subprocess.run([FFMPEG, "-v", "error", "-ss", f"{t:.3f}", "-i", str(path), "-frames:v", "1", "-vf",
                         f"scale={width}:-2", "-f", "image2pipe", "-c:v", "png", "-"], capture_output=True)
     return Image.open(BytesIO(p.stdout)).convert("RGB") if p.stdout else None
 

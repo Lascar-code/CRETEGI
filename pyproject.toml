@@ -3,7 +3,7 @@ name = "cretegi-podcast"
 version = "1.0.0"
 description = "Turns a full podcast recording into LinkedIn-ready clips for CRETEGI"
 requires-python = ">=3.12,<3.13"
-dependencies = ["numpy>=2", "openpyxl>=3.1.5", "pillow>=11", "python-docx>=1.1"]
+dependencies = ["av>=15", "imageio-ffmpeg>=0.8", "numpy>=2", "openpyxl>=3.1.5", "pillow>=11", "python-docx>=1.1"]
 
 [project.optional-dependencies]
 speech = ["whisperx==3.8.6"]

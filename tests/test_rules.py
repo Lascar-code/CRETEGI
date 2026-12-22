@@ -4,7 +4,7 @@ import pytest
 
 from cretegi import plan, speech, subtitles, transcript, voices
 from cretegi.common import CONFIG, Stop, secs, slug, tc
-from cretegi.render import font
+from cretegi.render import font, missing_letters
 
 
 def said(text, start=0.0, voice="B", step=0.4):
@@ -140,3 +140,8 @@ def test_the_tracker_keeps_progress_and_your_columns(tmp_path, monkeypatch):
     tracker.mark("EP01_H01", "Published", link="https://example.com")
     tracker.put(ep, [dict(row, Topic="Energy")], "Clip list sent")
     assert (cell("Topic"), cell("Quality control status"), cell("Publication status")) == ("Energy", "Passed", "Published")
+
+
+def test_letters_the_typeface_cannot_draw_are_caught():
+    assert missing_letters("Dr. Zoë Müller-Nkosi, Université d’Abidjan (€ & £)") == ""
+    assert missing_letters("Adéṣínà Ọlá Ɓala") == "Ɓ"

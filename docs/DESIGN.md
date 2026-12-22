@@ -137,4 +137,28 @@ framing and subtitle text, and records the result. A check that could not run co
 episode may reach Pro's usage limit; work then resumes when the limit resets. Everything else is free. You do not need
 Descript, Riverside, CapCut or Adobe for this.
 
-<!-- TESTS -->
+## What was tested
+
+Everything ran on a four-core Linux machine without a graphics card, on the same FFmpeg version your laptop will use. The
+main test was a made-up 3.6-minute interview with computer voices and a known script, so results could be compared with the
+truth.
+
+| Test | Result |
+|---|---|
+| Words | All 605 recognised; the only differences were spellings such as "40" for "forty" |
+| Who is speaking | Test interview: every word right. Five real conversations between two people: 99.5% of 3,521 words, leaving out moments when both talk at once |
+| Timing of the first word in each turn | Typically 0.05 s from the truth, 0.11 s at worst |
+| Transcription stopped halfway | Resumed from the last saved part, with the same result |
+| Whole line, start to finish | Four clips cut, passed all 66 checks, and were delivered and tracked |
+| Things it must refuse | A cut without approval, an answer cut short, a highlight that is too short, sentences left unread: all refused |
+| A clip re-cut after its checks | Held back until checked again |
+| Four deliberately damaged clips | All four caught |
+| HDR, varying frame rate, interlaced, 4:3, upright phone, one voice per channel | Recognised and cut correctly; sound within 1 ms, picture on the right frame |
+| An hour-long recording | All 10,268 words with the right person; a 3-minute answer cut from 58 minutes in passed every check |
+
+**Speed there.** Transcription took about two-thirds of the recording's length, so roughly 40 minutes for an hour. Cutting
+took about 15 seconds a clip and checking 25. A recent laptop should be similar or faster.
+
+**Not tested yet:** your own recording; how well it recognises real speech with your accents, names and terms; Mac and
+Windows; and how LinkedIn's own compression treats the clips. The first episode will show these, and nothing is cut until you
+have seen the clip list.

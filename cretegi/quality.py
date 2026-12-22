@@ -5,12 +5,13 @@ import re
 
 import numpy as np
 
-from . import frames, subtitles
-from .common import CONFIG, HIGHLIGHT, Stop, run, tc
+from . import frames
+from .common import CONFIG, HIGHLIGHT, Stop, ffmpeg, tc
 from .intake import pcm, probe
 from .plan import pause_depth
 from .render import loudness
-from .transcript import plain, words as corrected_words
+from .transcript import plain
+from .transcript import words as corrected_words
 
 EDIT, LIM = CONFIG["edit"], CONFIG["limits"]
 REVIEW = dict(complete="Complete thought, or full question and full answer",
@@ -36,24 +37,22 @@ def measure(clip, work):
     def check(name, good, detail):
         rows.append([name, "PASS" if good else "FAIL", str(detail)])
 
-    j = probe(mp4)
-    v = next((s for s in j["streams"] if s["codec_type"] == "video"), None)
-    a = next((s for s in j["streams"] if s["codec_type"] == "audio"), None)
-    if not v or not a:
+    file = probe(mp4)
+    if not file["video"] or not file["audio"]:
         return [["File opens with picture and sound", "FAIL", "a stream is missing"]], 0.0
-    total = float(j["format"]["duration"])
+    v, a, total = file["video"][0], file["audio"][0], file["duration"]
     speech = total - card
     size = (1080, 1350) if clip["category"] == HIGHLIGHT else (1920, 1080)
     check("Format is H.264 and AAC at the planned size",
-          (v["codec_name"], v["pix_fmt"], a["codec_name"], a["sample_rate"], v["width"], v["height"])
-          == ("h264", "yuv420p", "aac", "48000", *size), f"{v['width']}x{v['height']}, {v['codec_name']}, {a['codec_name']}")
+          (v["codec"], v["pixels"], a["codec"], a["rate"], v["width"], v["height"])
+          == ("h264", "yuv420p", "aac", 48000, *size), f"{v['width']}x{v['height']}, {v['codec']}, {a['codec']}")
     if clip["category"] == HIGHLIGHT:
         check(f"Length is {LIM['highlight_min_s']} to {LIM['highlight_max_s']} seconds",
               LIM["highlight_min_s"] <= total <= LIM["highlight_max_s"], f"{total:.2f} s")
     check("Length matches the approved cut", abs(total - clip["total"]) < 0.1, f"{total:.2f} s, planned {clip['total']:.2f} s")
-    gap = float(v["duration"]) - float(a["duration"])
+    gap = v["duration"] - a["duration"]
     check("Sound and picture are the same length", abs(gap) < 0.12, f"{gap:+.3f} s")
-    p = run(["ffmpeg", "-v", "error", "-xerror", "-i", mp4, "-f", "null", "-"], check=False)
+    p = ffmpeg("-v", "error", "-xerror", "-i", mp4, "-f", "null", "-", check=False)
     check("File plays from start to end without errors", p.returncode == 0 and not p.stderr.strip(),
           p.stderr.strip()[:80] or "no errors")
     head = mp4.read_bytes()[:4 << 20]
@@ -68,8 +67,7 @@ def measure(clip, work):
     # Just inside the short fades at each end: a cut through a word would still be at full level there
     for name, edge in (("Starts in a pause, not mid-word", level[3:7]), ("Ends in a pause, not mid-word", level[-9:-5])):
         check(name, voice - edge.max() >= needed, f"{voice - edge.max():.0f} dB below speech, {needed:.0f} needed")
-    err = run(["ffmpeg", "-hide_banner", "-nostats", "-t", f"{speech:.3f}", "-i", mp4, "-an", "-vf",
-               "blackdetect=d=0.2:pix_th=0.08", "-f", "null", "-"]).stderr
+    err = ffmpeg("-t", f"{speech:.3f}", "-i", mp4, "-an", "-vf", "blackdetect=d=0.2:pix_th=0.08", "-f", "null", "-").stderr
     black = re.findall(r"black_start:([\d.]+)", err)
     check("No black frames", not black, f"at {', '.join(black)} s" if black else "none")
     cues = read_srt(work / "clip.srt")

@@ -1,7 +1,7 @@
 """The transcript as Claude reads it: numbered sentences. Clips are chosen by sentence number, never by typed times."""
 import re
 
-from .common import Episode, Stop, tc
+from .common import Stop, tc
 
 ROLES = {"interviewer": "INTERVIEWER", "guest": "GUEST"}
 

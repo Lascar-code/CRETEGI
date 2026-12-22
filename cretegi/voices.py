@@ -83,7 +83,7 @@ def wespeaker():
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     model = PretrainedSpeakerEmbedding("pyannote/wespeaker-voxceleb-resnet34-LM", device=device)
 
-    def embed(audio, starts, batch=32):
+    def embed(audio, starts, batch=8):
         n, out = int(WINDOW * RATE), []
         for i in range(0, len(starts), batch):
             clips = np.stack([np.resize(audio[int(s * RATE):int(s * RATE) + n], n) for s in starts[i:i + batch]])

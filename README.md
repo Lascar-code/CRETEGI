@@ -20,8 +20,8 @@ Then tell Claude, on the iPad:
 
 > The laptop is connected. Set up the CRETEGI podcast system in that folder and tell me what you need to install.
 
-Claude checks the laptop, asks once before installing anything, and installs it. The two programs it adds, FFmpeg and
-WhisperX, are free.
+Claude checks the laptop, asks once before installing anything, and does the rest. Everything it adds is free. Allow about
+10 GB of space, plus room for the recordings.
 
 ## For each episode
 
@@ -31,6 +31,8 @@ WhisperX, are free.
 
 **Choose**
 > Produce H01, H03 and Q02. Leave out H04.
+
+The app then asks you to confirm those clips. Nothing can be cut before you do.
 
 **Approve**, after watching with sound
 > H01 and Q02 are approved. In H03 the last sentence feels cut short; please fix it.

@@ -10,7 +10,6 @@ import numpy as np
 from .common import CONFIG, REPO, Stop, tc
 from .plan import pause_depth
 
-os.environ.setdefault("PYANNOTE_METRICS_ENABLED", "false")  # This library reports usage by default; switched off
 
 RATE = 16000
 PIECE_S = 600  # Work in ten-minute pieces, saved as they finish, so an interruption costs little
@@ -196,7 +195,7 @@ def listen(ep, say=print):
     words = recognise(audio, CONFIG["speech"]["model"], glossary(ep), save=ep, say=say)
     if not words:
         raise Stop("No speech was recognised. Check that the right audio track was used.")
-    say("Separating the voices...", flush=True)
+    say("Separating the voices. This takes a few minutes for a long recording...", flush=True)
     quality = voices.separate(audio, words)
     finish_transcript(ep, audio, words, quality)
 

@@ -6,9 +6,12 @@ import subprocess
 import tomllib
 from pathlib import Path
 
+import imageio_ffmpeg
+
 REPO = Path(__file__).resolve().parents[1]
 CONFIG = tomllib.loads((REPO / "config" / "cretegi.toml").read_text(encoding="utf-8"))
 FONTS = REPO / "assets" / "fonts"
+FFMPEG = imageio_ffmpeg.get_ffmpeg_exe()  # Installed with this system, so that every computer uses the same version
 HIGHLIGHT, QA = "Short highlight", "Complete Q&A"
 
 
@@ -16,15 +19,12 @@ class Stop(Exception):
     """A problem that needs a decision. The command line shows it as a plain sentence."""
 
 
-def run(args, check=True, **kw):
-    """Run an external program and return the result; stop with its own message if it fails."""
-    try:
-        p = subprocess.run([str(a) for a in args], capture_output=True, text=True,
-                           encoding="utf-8", errors="replace", **kw)
-    except FileNotFoundError:
-        raise Stop(f"{args[0]} is not installed, or not on the PATH. Run: cretegi check") from None
+def ffmpeg(*args, check=True, **kw):
+    """Run FFmpeg and return the result; stop with its own message if it fails."""
+    p = subprocess.run([FFMPEG, "-hide_banner", "-nostats", *map(str, args)], capture_output=True, text=True,
+                       encoding="utf-8", errors="replace", **kw)
     if check and p.returncode:
-        raise Stop(f"{args[0]} failed:\n{p.stderr.strip()[-1500:]}")
+        raise Stop(f"FFmpeg failed:\n{p.stderr.strip()[-1500:]}")
     return p
 
 

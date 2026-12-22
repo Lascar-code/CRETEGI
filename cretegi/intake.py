@@ -1,6 +1,5 @@
 """Stage 0. Take in the original recording, protect it, and describe it."""
 import hashlib
-import json
 import re
 import shutil
 import stat
@@ -10,17 +9,41 @@ import tempfile
 from fractions import Fraction
 from pathlib import Path
 
+import av
 import numpy as np
+from av.stream import Disposition
 from PIL import Image
 
-from .common import Episode, Stop, run, slug, tc, workspace
+from .common import FFMPEG, Episode, Stop, ffmpeg, slug, tc, workspace
 
 RATES = [Fraction(24000, 1001), Fraction(24), Fraction(25), Fraction(30000, 1001), Fraction(30),
          Fraction(50), Fraction(60000, 1001), Fraction(60)]
 
 
+HDR_CURVES = {16, 18}  # PQ and HLG
+
+
 def probe(path):
-    return json.loads(run(["ffprobe", "-v", "error", "-show_format", "-show_streams", "-of", "json", path]).stdout)
+    """What the file says about itself."""
+    def length(s):
+        return float(s.duration * s.time_base) if s.duration else 0.0
+
+    try:
+        with av.open(str(path)) as f:
+            video = [dict(codec=c.name, width=c.width, height=c.height, pixels=c.pix_fmt, average=s.average_rate,
+                          nominal=s.base_rate, curve=c.color_trc, duration=length(s))
+                     for s in f.streams.video if not s.disposition & Disposition.attached_pic for c in [s.codec_context]]
+            audio = [dict(codec=c.name, rate=c.sample_rate, channels=c.channels, duration=length(s))
+                     for s in f.streams.audio for c in [s.codec_context]]
+            return dict(duration=(f.duration or 0) / 1e6, video=video, audio=audio)
+    except (av.FFmpegError, OSError) as e:
+        raise Stop(f"{Path(path).name} cannot be opened as a video: {e}") from None
+
+
+def one_frame(path, seconds):
+    with av.open(str(path)) as f:
+        f.seek(int(seconds * 1e6))
+        return next(f.decode(next(s for s in f.streams.video if not s.disposition & Disposition.attached_pic)))
 
 
 def fingerprint(path):
@@ -33,7 +56,7 @@ def fingerprint(path):
 
 def pcm(path, rate=16000, channels=1, start=None, length=None, track=0):
     """Decode sound to a float array, one row per channel."""
-    args = ["ffmpeg", "-v", "error"] + (["-ss", f"{start:.3f}"] if start is not None else [])
+    args = [FFMPEG, "-v", "error"] + (["-ss", f"{start:.3f}"] if start is not None else [])
     args += (["-t", f"{length:.3f}"] if length is not None else []) + ["-i", str(path), "-map", f"0:a:{track}",
              "-ac", str(channels), "-ar", str(rate), "-f", "f32le", "-"]
     raw = subprocess.run(args, capture_output=True, check=True).stdout
@@ -51,36 +74,32 @@ def voices_on_separate_channels(path, duration, track):
 
 def describe(path, track=0):
     """Everything later stages need to know about the recording."""
-    j = probe(path)
-    video = next((s for s in j["streams"] if s["codec_type"] == "video"
-                  and not s.get("disposition", {}).get("attached_pic")), None)
-    audio = [s for s in j["streams"] if s["codec_type"] == "audio"]
+    file = probe(path)
+    video, audio, duration = next(iter(file["video"]), None), file["audio"], file["duration"]
     if not video or not audio:
         raise Stop(f"{Path(path).name} has no {'picture' if not video else 'sound'}.")
     if track >= len(audio):
         raise Stop(f"There is no audio track {track}; the file has {len(audio)}, numbered from 0.")
-    duration = float(j["format"]["duration"])
-    average, nominal = Fraction(video["avg_frame_rate"]), Fraction(video["r_frame_rate"])
-    average = average or nominal
+    average = Fraction(video["average"] or video["nominal"])
+    nominal = Fraction(video["nominal"] or average)
     nearest = min(RATES, key=lambda r: abs(r - average))
     variable = abs(average - nominal) / nominal > 0.01
     rate = nearest if variable or abs(nearest - average) / average < 0.02 or not 10 <= average <= 60 else average
     with tempfile.TemporaryDirectory() as d:  # One decoded frame gives the true size: rotation and pixel shape applied
-        run(["ffmpeg", "-v", "error", "-ss", f"{duration / 2:.2f}", "-i", path, "-frames:v", 1, "-vf",
-             "scale=trunc(iw*sar/2)*2:ih,setsar=1", f"{d}/f.png"])
+        ffmpeg("-v", "error", "-ss", f"{duration / 2:.2f}", "-i", path, "-frames:v", 1, "-vf",
+               "scale=trunc(iw*sar/2)*2:ih,setsar=1", f"{d}/f.png")
         width, height = Image.open(f"{d}/f.png").size
-    channels = int(audio[track].get("channels", 1))
-    return dict(duration=duration, width=width, height=height, codec=video["codec_name"],
+    middle, channels = one_frame(path, duration / 2), audio[track]["channels"]
+    return dict(duration=duration, width=width, height=height, codec=video["codec"],
                 fps=f"{rate.numerator}/{rate.denominator}", variable_frame_rate=variable,
-                hdr=video.get("color_transfer") in ("smpte2084", "arib-std-b67"),
-                interlaced=video.get("field_order", "progressive") not in ("progressive", "unknown"),
+                hdr=bool({video["curve"], middle.color_trc} & HDR_CURVES), interlaced=bool(middle.interlaced_frame),
                 audio_track=track, audio_tracks=len(audio), channels=channels,
                 separate_channels=channels == 2 and voices_on_separate_channels(path, duration, track))
 
 
 def copy(source, target):
     """Copy the recording. On a Mac this is instant and takes no extra space."""
-    if sys.platform == "darwin" and run(["cp", "-c", source, target], check=False).returncode == 0:
+    if sys.platform == "darwin" and subprocess.run(["cp", "-c", source, target], capture_output=True).returncode == 0:
         return
     shutil.copy2(source, target)
 
@@ -119,8 +138,8 @@ def create(episode_id, title, video, guest="", role="", terms="", in_place=False
                                       terms=[t.strip() for t in terms.split(",") if t.strip()],
                                       original=original, size=size, sha256=digest, **facts))
         # The filter fills a late start or any gap in the sound with silence, so its clock matches the picture's
-        run(["ffmpeg", "-v", "error", "-y", "-i", ep.original, "-map", f"0:a:{track}", "-af",
-             "aresample=16000:async=1:first_pts=0", "-ac", 1, "-c:a", "pcm_s16le", ep.folder("work") / "audio.wav"])
+        ffmpeg("-v", "error", "-y", "-i", ep.original, "-map", f"0:a:{track}", "-af",
+               "aresample=16000:async=1:first_pts=0", "-ac", 1, "-c:a", "pcm_s16le", ep.folder("work") / "audio.wav")
     except BaseException:
         for p in root.rglob("*"):  # Only this new, unfinished episode folder is removed
             p.chmod(stat.S_IWRITE | stat.S_IREAD | (stat.S_IEXEC if p.is_dir() else 0))
