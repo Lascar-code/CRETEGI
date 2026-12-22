@@ -71,9 +71,10 @@ def awake():
 
 # ---------------------------------------------------------------- listen
 
-def speech_model():
+def speech_model(work):
+    os.environ.update(HF_HUB_DISABLE_TELEMETRY="1", HF_HUB_DISABLE_PROGRESS_BARS="1")
     from faster_whisper import WhisperModel
-    return WhisperModel(MODEL, device="cpu", compute_type="int8", cpu_threads=4)
+    return WhisperModel(MODEL, device="cpu", compute_type="int8", cpu_threads=4, download_root=str(work / "model"))
 
 
 def hear(model, audio, terms=""):
@@ -91,7 +92,7 @@ def listen(video, work, terms):
         (work / "original.txt").write_text(fingerprint(video), encoding="utf-8")
     audio = sound(video)
     print(f"{len(audio) / RATE:.0f} seconds of sound. Loading the speech model (first time: a 1.6 GB download)...", flush=True)
-    model, edges, words = speech_model(), [0], []
+    model, edges, words = speech_model(work), [0], []
     while len(audio) - edges[-1] > PIECE_S * RATE * 1.25:  # Divide at the quietest moment near each five-minute mark
         a = edges[-1] + (PIECE_S - 15) * RATE
         near = audio[a:a + 30 * RATE].reshape(-1, 4000)
@@ -168,6 +169,63 @@ def look(video, work, times):
         page.paste(im, (i % cols * w, i // cols * h))
     page.save(work / "frames.jpg", quality=85)
     print("Wrote", work / "frames.jpg")
+
+
+# ---------------------------------------------------------------- cut
+
+SHORT, FULL = "1 Short highlights", "2 Complete questions and answers"
+
+
+def quiet_gap(level, low, high):
+    """The longest silence between two moments: (start, end, how many dB below speech it is)."""
+    a, b = max(0, int(low * 100)), min(len(level), int(high * 100) + 1)
+    speech, needed = np.percentile(level, 75), pause_depth(level)
+    smooth = np.convolve(level[a:b], np.ones(3) / 3, "same")
+    edges = np.flatnonzero(np.diff(np.concatenate([[0], smooth < speech - needed, [0]])))
+    runs = sorted(edges.reshape(-1, 2), key=lambda r: r[0] - r[1])
+    if runs and runs[0][1] - runs[0][0] >= 6:
+        i, j = runs[0]
+        return (a + i) / 100, (a + j) / 100, float(speech - level[a + i:a + j].mean())
+    i = int(smooth.argmin())  # No silence at all: the quietest moment, reported as a problem
+    return (a + i) / 100, (a + i) / 100, float(speech - smooth[i])
+
+
+def plan(video, work):
+    """Turn the chosen sentences into exact times, each in the silence between two sentences."""
+    words, chosen = json.loads((work / "words.json").read_text(encoding="utf-8")), json.loads(
+        (work / "clips.json").read_text(encoding="utf-8"))
+    S, info = sentences(words), probe(video)
+    keys, level, out = list(S), levels(sound(video)), []
+    for c in chosen:
+        i, j = keys.index(c["from"]), keys.index(c["to"])
+        before = S[keys[i - 1]]["end"] if i else 0.0
+        after = S[keys[j + 1]]["start"] if j + 1 < len(keys) else info["length"]
+        a, b, clear_in = quiet_gap(level, before - 0.1, S[c["from"]]["start"] + 0.1)
+        start = max(a, b - 0.20)
+        a, b, clear_out = quiet_gap(level, S[c["to"]]["end"] - 0.1, after + 0.1)
+        end = min(a + 0.45, max(a, b - 0.06))
+        start, length = round(start * info["fps"]) / info["fps"], round((end - start) * info["fps"]) / info["fps"]
+        text = " ".join(" ".join(S[k]["words"]) for k in keys[i:j + 1])
+        problems = []
+        if c["id"][0] == "H" and not 45 <= length <= 90:
+            problems.append(f"{length:.1f} s long; a highlight must run 45 to 90 s")
+        for clear, where in ((clear_in, "before the first word"), (clear_out, "after the last word")):
+            if clear < pause_depth(level):
+                problems.append(f"no clear silence {where} ({clear:.0f} dB)")
+        name = re.sub(r'[<>:"/\\|?*]', "", c["title"]).strip(" .")
+        out.append(dict(c, start=start, length=length, end=start + length, text=text, problems=problems,
+                        file=f"{SHORT if c['id'][0] == 'H' else FULL}/{c['id']} {name}.mp4"))
+    return out, info
+
+
+def probe(path):
+    """Length, picture and sound of a file, as FFmpeg reports them."""
+    import av
+    with av.open(str(path)) as f:
+        v, a = f.streams.video[0], f.streams.audio[0]
+        return dict(length=f.duration / 1e6, width=v.width, height=v.height, fps=float(v.average_rate), video=v.codec_context.name,
+                    audio=a.codec_context.name, picture_s=float((v.duration or 0) * v.time_base),
+                    sound_s=float((a.duration or 0) * a.time_base))
 
 
 if __name__ == "__main__":
