@@ -118,8 +118,9 @@ def create(episode_id, title, video, guest="", role="", terms="", in_place=False
         ep.write("episode.json", dict(id=episode_id, title=title, guest=guest, role=role,
                                       terms=[t.strip() for t in terms.split(",") if t.strip()],
                                       original=original, size=size, sha256=digest, **facts))
-        run(["ffmpeg", "-v", "error", "-y", "-i", ep.original, "-map", f"0:a:{track}", "-ac", 1, "-ar", 16000,
-             "-c:a", "pcm_s16le", ep.folder("work") / "audio.wav"])
+        # The filter fills a late start or any gap in the sound with silence, so its clock matches the picture's
+        run(["ffmpeg", "-v", "error", "-y", "-i", ep.original, "-map", f"0:a:{track}", "-af",
+             "aresample=16000:async=1:first_pts=0", "-ac", 1, "-c:a", "pcm_s16le", ep.folder("work") / "audio.wav"])
     except BaseException:
         for p in root.rglob("*"):  # Only this new, unfinished episode folder is removed
             p.chmod(stat.S_IWRITE | stat.S_IREAD | (stat.S_IEXEC if p.is_dir() else 0))

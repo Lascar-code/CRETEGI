@@ -202,7 +202,7 @@ def cut(ep, clip):
 
     fix = "bwdif," if info["interlaced"] else ""
     if info["hdr"]:
-        fix += ("zscale=t=linear:npl=203,format=gbrpf32le,zscale=p=bt709,tonemap=mobius:desat=0,"
+        fix += ("zscale=t=linear:npl=203,format=gbrpf32le,zscale=p=bt709,tonemap=mobius:param=0.7:peak=5:desat=0,"
                 "zscale=t=bt709:m=bt709:r=tv,format=yuv420p,")
     to709 = "out_color_matrix=bt709:out_range=tv"
     still = ["-loop", 1, "-framerate", fps]
@@ -232,7 +232,7 @@ def cut(ep, clip):
     limited = max(0.0, peak + gain - EDIT["peak_dbtp"])
     limiter = (f"aresample=192000,alimiter=limit={10 ** (EDIT['peak_dbtp'] / 20):.4f}:attack=5:release=80:level=disabled,"
                "aresample=48000," if limited else "")
-    sound = (f"[0:a:{info['audio_track']}]{before}{lift_filter}aresample=48000,volume={gain:.2f}dB,{limiter}"
+    sound = (f"[0:a:{info['audio_track']}]aresample=48000:async=1:first_pts=0,{before}{lift_filter}volume={gain:.2f}dB,{limiter}"
              f"afade=t=in:d=0.03,afade=t=out:st={length - 0.05:.3f}:d=0.05,apad=whole_dur={length + card:.3f}[ao]")
     (work / "filters.txt").write_text(video + sound, encoding="utf-8")
 

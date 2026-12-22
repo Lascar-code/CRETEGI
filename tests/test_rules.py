@@ -96,3 +96,47 @@ def test_cut_lands_in_the_pause():
 
 def test_weights_add_up_to_100():
     assert all(sum(CONFIG["scoring"][k].values()) == 100 for k in ("highlight", "qa"))
+
+
+def test_word_times_are_trimmed_to_the_sound():
+    rng = np.random.default_rng(1)
+    audio = (rng.normal(0, 0.0005, 16000 * 6)).astype(np.float32)
+    for a, b in ((1.0, 2.0), (3.5, 5.5)):
+        audio[int(a * 16000):int(b * 16000)] += (0.1 * np.sin(np.arange(int((b - a) * 16000)) * 0.1)).astype(np.float32)
+    ws = [dict(w="stretched", start=0.3, end=2.7), dict(w="exact", start=3.5, end=5.5)]
+    speech.settle(ws, audio)
+    assert abs(ws[0]["start"] - 1.0) < 0.1 and abs(ws[0]["end"] - 2.0) < 0.1
+    assert (ws[1]["start"], ws[1]["end"]) == (3.5, 5.5)
+
+
+def test_run_on_sentences_are_divided_at_the_clearest_pause():
+    first, rest = said("so the difference matters a great deal,", 0), said("if a country only installs panels", 3.2)
+    more = said("But it has not changed its industry and that is the point I am making here today", 6.2)
+    parts = speech.split_long(first + rest + more)
+    assert [p[0]["w"] for p in parts][-1] == "But" and sum(parts, []) == first + rest + more
+    assert len(speech.split_long(said("short enough to stay whole, and it does", 0))) == 1
+
+
+def test_changing_the_cut_or_the_title_cancels_approval():
+    c = dict(id="H01", start=10.0, length=50.0, title="One")
+    assert plan.stamp_of(c) == plan.stamp_of(dict(c))
+    assert len({plan.stamp_of(x) for x in (c, dict(c, start=10.04), dict(c, length=49.0), dict(c, title="Two"))}) == 4
+
+
+def test_the_tracker_keeps_progress_and_your_columns(tmp_path, monkeypatch):
+    from types import SimpleNamespace
+
+    from cretegi import tracker
+    monkeypatch.setattr(tracker, "workspace", lambda: tmp_path)
+    ep = SimpleNamespace(id="EP01", info=dict(title="T", guest="G", duration=60.0))
+    row = {"Episode ID": "EP01", "Clip ID": "EP01_H01", "Topic": "Trade"}
+
+    def cell(name):
+        return tracker.load_workbook(tracker.path())["Clips"].cell(tracker.HEAD + 1, tracker.COL[name]).value
+
+    tracker.put(ep, [row], "Clip list sent")
+    assert cell("Quality control status") == "Not checked" and cell("Publication status") == "Not ready"
+    tracker.put(ep, [{"Clip ID": "EP01_H01", "Quality control status": "Passed", "Publication status": "Ready for review"}])
+    tracker.mark("EP01_H01", "Published", link="https://example.com")
+    tracker.put(ep, [dict(row, Topic="Energy")], "Clip list sent")
+    assert (cell("Topic"), cell("Quality control status"), cell("Publication status")) == ("Energy", "Passed", "Published")

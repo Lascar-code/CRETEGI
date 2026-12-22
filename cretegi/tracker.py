@@ -163,6 +163,9 @@ def put(ep, clips, stage=None):
     ws, es = wb["Clips"], wb["Episodes"]
     for clip in clips:
         r, new = row_for(ws, COL["Clip ID"], clip["Clip ID"])
+        if new:
+            clip = {"Subtitle status": "Not started", "Quality control status": "Not checked",
+                    "Publication status": "Not ready", **clip}
         for name, value in clip.items():
             mine = dict((n, w) for n, _, w in CLIPS)[name] == "you"
             now = ws.cell(r, COL[name]).value

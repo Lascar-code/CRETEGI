@@ -146,8 +146,8 @@ def build(ep):
 
 
 def stamp_of(c):
-    """Changes whenever the cut, the title or the source sentences change, which cancels an earlier approval."""
-    return hashlib.sha256(f"{c['id']}|{c['from']}|{c['to']}|{c['title']}".encode()).hexdigest()[:12]
+    """Changes whenever the cut or the title changes, which cancels an earlier approval."""
+    return hashlib.sha256(f"{c['id']}|{c['start']}|{c['length']}|{c['title']}".encode()).hexdigest()[:12]
 
 
 def approve(ep, ids):

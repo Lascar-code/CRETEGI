@@ -109,8 +109,7 @@ def tracker_rows(ep, plan):
     return [{"Episode ID": ep.id, "Clip ID": f"{ep.id}_{c['id']}", "Clip category": c["category"], "Topic": c["topic"],
              "Interview question": c["question"], "Original start timestamp": tc(c["start"]),
              "Original end timestamp": tc(c["end"]), "Final duration": mmss(c["total"]), "Opening sentence": c["opening"],
-             "Editorial rationale": c["rationale"], "Export filename": f"{c['file']}.mp4", "Score": c["score"],
-             "Subtitle status": "Not started", "Quality control status": "Not checked", "Publication status": "Not ready"}
+             "Editorial rationale": c["rationale"], "Export filename": f"{c['file']}.mp4", "Score": c["score"]}
             for c in plan]
 
 

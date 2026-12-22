@@ -1,10 +1,14 @@
 """Stage 1. Listen to the whole recording: words, times, and who is speaking."""
+import logging
 import os
 import re
+import warnings
+from functools import lru_cache
 
 import numpy as np
 
 from .common import CONFIG, REPO, Stop, tc
+from .plan import pause_depth
 
 os.environ.setdefault("PYANNOTE_METRICS_ENABLED", "false")  # This library reports usage by default; switched off
 
@@ -14,11 +18,17 @@ ABBREVIATIONS = set("dr. mr. mrs. ms. prof. st. vs. etc. no. approx. inc. ltd. f
 
 
 def load_whisperx():
+    warnings.filterwarnings("ignore")
+    logging.getLogger("whisperx").setLevel(logging.ERROR)
     try:
         import torch
         import whisperx
+        import whisperx.alignment
+        from nltk.tokenize.punkt import PunktSentenceTokenizer
     except ImportError:
         raise Stop("Speech recognition is not installed. Run: uv sync --extra speech") from None
+    # WhisperX would download a sentence-splitting file at this point. mark_sentences() does that job, so none is needed.
+    whisperx.alignment.nltk_load = lambda *_: PunktSentenceTokenizer()
     device = "cuda" if torch.cuda.is_available() else "cpu"
     return whisperx, device, "float16" if device == "cuda" else "int8"
 
@@ -30,14 +40,26 @@ def glossary(ep):
         x.strip() for x in lines if x.strip() and not x.startswith("#")]
 
 
+def hint(terms):
+    """The glossary as full sentences. Given as a bare list, the recogniser copies its style and drops the full stops."""
+    parts = [", ".join(terms[i:i + 3]) for i in range(0, len(terms), 3)]
+    return " ".join(f"They discuss {p}." for p in parts)
+
+
+@lru_cache(maxsize=2)
+def load_models(model_name, terms):
+    """The recogniser and the word aligner, kept in memory so that checking ten clips loads them once."""
+    whisperx, device, compute = load_whisperx()
+    lang = CONFIG["speech"]["language"]
+    model = whisperx.load_model(model_name, device, compute_type=compute, language=lang,
+                                asr_options=dict(hotwords=hint(terms)) if terms else {},
+                                threads=max(4, (os.cpu_count() or 4) - 1))
+    return whisperx, device, lang, model, *whisperx.load_align_model(language_code=lang, device=device)
+
+
 def recognise(audio, model_name, terms=(), save=None, say=print):
     """Return [{w, start, end, p}] for a 16 kHz mono array. `save` is an Episode for resumable long jobs."""
-    whisperx, device, compute = load_whisperx()
-    options = dict(hotwords=", ".join(terms)) if terms else {}
-    lang = CONFIG["speech"]["language"]
-    model = whisperx.load_model(model_name, device, compute_type=compute, language=lang, asr_options=options,
-                                threads=max(4, (os.cpu_count() or 4) - 1))
-    aligner, meta = whisperx.load_align_model(language_code=lang, device=device)
+    whisperx, device, lang, model, aligner, meta = load_models(model_name, tuple(terms))
     words, cuts = [], piece_edges(audio)
     for k, (a, b) in enumerate(zip(cuts, cuts[1:]), 1):
         name = f"heard_{k:03}.json"
@@ -54,7 +76,7 @@ def recognise(audio, model_name, terms=(), save=None, say=print):
         words += part
         if len(cuts) > 2:
             say(f"  heard up to {tc(b / RATE)} of {tc(len(audio) / RATE)}", flush=True)
-    return words
+    return settle(words, audio)
 
 
 def piece_edges(audio):
@@ -94,6 +116,23 @@ def fill_times(seg):
     return ws
 
 
+def settle(words, audio):
+    """Trim silence off the ends of each word: the aligner sometimes stretches a word across the pause beside it."""
+    step = RATE // 100
+    x = audio[:len(audio) // step * step].reshape(-1, step)
+    level = 20 * np.log10(np.sqrt((x ** 2).mean(1)) + 1e-7)
+    loud = level > np.percentile(level, 75) - pause_depth(level) - 5
+    steady = np.convolve(loud, np.ones(3), "same") > 2.5  # 30 ms, so that a click does not count
+    for w in words:
+        a, b = int(w["start"] * 100), int(w["end"] * 100)
+        on = np.flatnonzero(steady[a:b + 1])
+        if len(on) and on[0] > 10:
+            w["start"] = round((a + on[0] - 8) / 100, 3)
+        if len(on) and b - a - on[-1] > 10:
+            w["end"] = round((a + on[-1] + 8) / 100, 3)
+    return words
+
+
 def mark_sentences(words):
     """Give every word a sentence number. A change of voice always starts a new sentence."""
     def ends(w):
@@ -112,13 +151,19 @@ def mark_sentences(words):
     return words
 
 
-def split_long(group, limit=45):
-    """Unpunctuated stretches are divided at their longest pause."""
-    if len(group) <= limit:
+def split_long(group, words=24, seconds=10.0):
+    """A long stretch without a full stop is divided at its clearest pause, so that a clip can start or end there."""
+    if len(group) <= words and group[-1]["end"] - group[0]["start"] <= seconds:
         return [group]
-    gaps = [(b["start"] - a["end"], i) for i, (a, b) in enumerate(zip(group, group[1:]), 1)][5:-5]
-    gap, i = max(gaps)
-    return split_long(group[:i], limit) + split_long(group[i:], limit) if gap >= 0.3 else [group]
+
+    def clear(i):
+        a, b = group[i - 1], group[i]
+        pause = b["start"] - a["end"]
+        hints = a["w"].endswith((",", ";", ":")) + bool(b["w"][:1].isupper() and not re.match(r"I\b", b["w"]))
+        return pause + 0.15 * hints if pause >= 0.15 else 0.0
+
+    i = max(range(5, len(group) - 4), key=clear, default=0)
+    return split_long(group[:i]) + split_long(group[i:]) if i and clear(i) >= 0.3 else [group]
 
 
 def unheard(audio, words, shortest=2.0):

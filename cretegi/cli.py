@@ -62,6 +62,12 @@ def listen(a):
     from .speech import listen as go
     from .transcript import reading_copy
     ep = Episode(a.episode)
+    work = ep.folder("work")
+    if a.again:
+        for f in [*work.glob("heard_*.json"), work / "words.json"]:
+            f.unlink(missing_ok=True)
+    elif (work / "words.json").exists():
+        raise Stop(f"{ep.id} is already transcribed. Adding --again starts over, which renumbers every sentence.")
     go(ep)
     path, head = reading_copy(ep)
     tracker.put(ep, [], "Transcribed")
@@ -104,7 +110,7 @@ def look(a):
 
 def plan(a):
     from . import plan as p
-    from .reports import captions, editorial, tracker_rows
+    from .reports import editorial, tracker_rows
     ep = Episode(a.episode)
     made = p.build(ep)
     print(p.table(made))
@@ -112,7 +118,6 @@ def plan(a):
     if bad:
         print(f"\nFix these before showing the list: {', '.join(bad)}")
         return 1
-    captions(ep, made)
     tracker.put(ep, tracker_rows(ep, made), "Clip list sent")
     print(f"\n{editorial(ep, made)}\nShow the user the list and wait. Cutting needs their approval.")
 
@@ -132,12 +137,18 @@ def cut(a):
     ep = Episode(a.episode)
     clips = approved(ep, [c.upper() for c in a.clips])
     ep.original  # Stops early if the recording is missing
+    for clip in clips:  # Checks and reviews of an earlier cut say nothing about the new one
+        (ep.folder("work") / "render" / clip["file"] / "quality.json").unlink(missing_ok=True)
+    ids = {c["id"] for c in clips}
+    ep.write("reviews.json", {k: v for k, v in ep.read("reviews.json", default={}).items() if k not in ids})
     with ThreadPoolExecutor(2) as pool:
         for clip, facts in zip(clips, pool.map(lambda c: go(ep, c), clips)):
             extra = [f"gain {facts['gain_db']:+} dB"]
             extra += [f"peaks limited by {facts['limited_db']} dB"] * bool(facts["limited_db"])
             extra += [f"quieter voice lifted by {facts['lifted_db']} dB"] * bool(facts["lifted_db"])
             print(f"{clip['id']} cut: {clip['total']:.1f} s, {facts['subtitles']} subtitles, {', '.join(extra)}", flush=True)
+    tracker.put(ep, [{"Clip ID": f"{ep.id}_{c['id']}", "Subtitle status": "Draft", "Quality control status": "Not checked",
+                      "Publication status": "Not ready"} for c in clips], "In production")
     print("Next: cretegi verify", ep.id)
 
 
@@ -163,7 +174,7 @@ def finish(a):
     from .plan import approved
     from .reports import finish as go
     ep = Episode(a.episode)
-    delivered, held = go(ep, approved(ep, [c.upper() for c in a.clips]))
+    delivered, held = go(ep, approved(ep))
     for c in delivered:
         print(f"DELIVERED  {c['id']}  {ep.out_folder(c['category']) / (c['file'] + '.mp4')}")
     for c, reasons in held:
@@ -217,7 +228,7 @@ def main():
         ("--in-place", dict(action="store_true", help="leave the recording where it is")),
         ("--audio-track", dict(type=int, default=0)))
     add("guest", guest, ("name", {}), ("role", {}))
-    add("listen", listen)
+    add("listen", listen, ("--again", dict(action="store_true", help="discard the transcript and start over")))
     add("voices", voices, ("--interviewer", dict(required=True)), ("--guest", dict(required=True)))
     add("speaker", speaker, ("first", {}), ("last", dict(nargs="?")), ("--role", dict(required=True, choices=["interviewer", "guest"])))
     add("transcript", transcript)
@@ -225,8 +236,9 @@ def main():
     add("look", look, ("start", {}), ("end", {}), ("--count", dict(type=int, default=12)))
     add("plan", plan)
     add("approve", approve, ("clips", dict(nargs="+")))
-    for name, go in (("cut", cut), ("verify", verify), ("finish", finish)):
-        add(name, go, clips=True)
+    add("cut", cut, clips=True)
+    add("verify", verify, clips=True)
+    add("finish", finish)
     add("mark", mark, ("clip", dict(help="for example EP01_H01")), ("status", dict(choices=tracker.PUBLICATION)),
         ("--link", {}), ("--date", dict(help="YYYY-MM-DD")), episode=False)
     add("status", status)
