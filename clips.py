@@ -7,6 +7,7 @@
 
 The video itself is only ever read. Clips are chosen by sentence number; the exact times come from the sound.
 """
+import difflib
 import hashlib
 import json
 import os
@@ -223,9 +224,146 @@ def probe(path):
     import av
     with av.open(str(path)) as f:
         v, a = f.streams.video[0], f.streams.audio[0]
-        return dict(length=f.duration / 1e6, width=v.width, height=v.height, fps=float(v.average_rate), video=v.codec_context.name,
-                    audio=a.codec_context.name, picture_s=float((v.duration or 0) * v.time_base),
-                    sound_s=float((a.duration or 0) * a.time_base))
+        return dict(length=f.duration / 1e6, width=v.codec_context.width, height=v.codec_context.height,
+                    fps=float(v.average_rate), video=v.codec_context.name, audio=a.codec_context.name,
+                    picture_s=float((v.duration or 0) * v.time_base), sound_s=float((a.duration or 0) * a.time_base))
+
+
+def cut(video, work, only):
+    """Cut every chosen clip, check each finished file against the original, then write the list and the report."""
+    awake()
+    clips, info = plan(video, work)
+    for c in clips:
+        print(f"{c['id']}  {tc(c['start'])} to {tc(c['end'])}  {c['length']:6.1f} s  {'; '.join(c['problems'])}", flush=True)
+    if any("highlight must run" in x for c in clips for x in c["problems"]):
+        sys.exit("Nothing was cut: change the sentences chosen for the clips marked above.")
+    root, model, original = work.parent, speech_model(work), sound(video)
+    done = json.loads((work / "checks.json").read_text(encoding="utf-8")) if (work / "checks.json").exists() else {}
+    for c in clips:
+        out, key = root / c["file"], [c["file"], c["start"], c["length"]]
+        if (only and c["id"] not in only) or (not only and out.exists() and done.get(c["id"], {}).get("key") == key):
+            continue
+        for old in root.glob(f"[12] */{c['id']} *.mp4"):  # An earlier cut of the same clip, made by this program
+            old.unlink()
+        out.parent.mkdir(exist_ok=True)
+        ffmpeg("-v", "error", "-y", "-ss", f"{c['start']:.3f}", "-i", video, "-t", f"{c['length']:.3f}", "-map", "0:v:0",
+               "-map", "0:a:0", "-map_metadata", -1, "-c:v", "libx264", "-preset", "medium", "-crf", 18, "-pix_fmt", "yuv420p",
+               "-af", f"afade=t=in:d=0.03,afade=t=out:st={c['length'] - 0.05:.3f}:d=0.05", "-c:a", "aac", "-b:a", "192k",
+               "-movflags", "+faststart", work / "part.mp4")
+        (work / "part.mp4").replace(out)
+        done[c["id"]] = dict(key=key, checks=check(video, original, info, c, out, model))
+        (work / "checks.json").write_text(json.dumps(done, indent=1), encoding="utf-8")
+        failed = [f"{name}: {detail}" for name, good, detail in done[c["id"]]["checks"] if not good]
+        print(f"{c['id']} cut and checked: {'ALL PASSED' if not failed else 'FAILED ' + '; '.join(failed)}", flush=True)
+    same = fingerprint(video) == (work / "original.txt").read_text(encoding="utf-8")
+    print("The original recording is unchanged." if same else "WARNING: the original recording has changed.", flush=True)
+    write_documents(video, work, clips, info, done, same)
+
+
+def check(video, original, info, c, out, model):
+    """Each row: what was checked, whether it passed, and what was measured."""
+    f, rows = probe(out), []
+    limit = 45 <= f["length"] <= 90 if c["id"][0] == "H" else True
+    rows.append(["Right length", limit and abs(f["length"] - c["length"]) < 0.1, f"{f['length']:.2f} s"])
+    rows.append(["Same picture size and speed as the original, playable everywhere",
+                 (f["video"], f["audio"], f["width"], f["height"], round(f["fps"], 2))
+                 == ("h264", "aac", info["width"], info["height"], round(info["fps"], 2)), f"{f['width']}x{f['height']}, {f['fps']:.0f} fps"])
+    p = subprocess.run([FFMPEG, "-v", "error", "-xerror", "-nostdin", "-i", str(out), "-f", "null", "-"], capture_output=True)
+    rows.append(["Plays from start to end without errors", p.returncode == 0 and not p.stderr.strip(),
+                 p.stderr.decode("utf-8", "replace").strip()[:100] or "no errors"])
+    rows.append(["Sound and picture are the same length", abs(f["picture_s"] - f["sound_s"]) < 0.12,
+                 f"{f['picture_s'] - f['sound_s']:+.2f} s"])
+    ours, a = sound(out), int(round(c["start"] * RATE))
+    theirs = original[a:a + len(ours)]
+    n = min(len(ours), len(theirs))
+    size = 2 ** int(np.ceil(np.log2(2 * n)))
+    match = np.fft.irfft(np.fft.rfft(ours[:n], size) * np.conj(np.fft.rfft(theirs[:n], size)), size)
+    shift = int(match.argmax())
+    shift = shift - size if shift > size // 2 else shift
+    alike = float(match.max() / (np.linalg.norm(ours[:n]) * np.linalg.norm(theirs[:n]) + 1e-9))
+    rows.append(["Sound is the original's, at the listed times", abs(shift) / RATE <= 0.02 and alike > 0.97,
+                 f"{alike:.1%} alike, {shift / RATE * 1000:+.0f} ms apart"])
+    apart = [float(np.abs(still(out, t) - still(video, c["start"] + t)).mean()) for t in
+             (0.0, c["length"] * 0.25, c["length"] * 0.5, c["length"] * 0.75, c["length"] - 0.2)]
+    rows.append(["Picture is the original's, at the listed times", max(apart) < 4, f"largest difference {max(apart) / 2.55:.1f}%"])
+    level, whole = levels(ours), levels(original)
+    speech, needed = np.percentile(whole, 75), pause_depth(whole)
+    rows.append(["Starts and ends in silence, not inside a word", speech - max(level[3:7].max(), level[-9:-5].max()) >= needed,
+                 f"{speech - level[3:7].max():.0f} and {speech - level[-9:-5].max():.0f} dB below speech"])
+    said, first, last = [plain(w) for w in c["text"].split()], hear(model, ours[:12 * RATE]), hear(model, ours[-12 * RATE:])
+    first, last = [plain(w["w"]) for w in first][:4], [plain(w["w"]) for w in last][-4:]
+    good = [difflib.SequenceMatcher(None, " ".join(x), " ".join(y)).ratio() > 0.75 for x, y in ((first, said[:4]), (last, said[-4:]))]
+    rows.append(["Heard again: first and last words are complete", all(good), f"\"{' '.join(first)} ... {' '.join(last)}\""])
+    return [[name, bool(ok), detail] for name, ok, detail in rows]
+
+
+def plain(word):
+    return re.sub(r"[^\w%]+", "", word.lower())
+
+
+def still(path, t):
+    """One small grey picture from the video."""
+    raw = ffmpeg("-v", "error", "-ss", f"{t:.3f}", "-i", path, "-frames:v", 1, "-vf", "scale=160:90,format=gray", "-f", "rawvideo", "-",
+                 text=False)
+    return np.frombuffer(raw, np.uint8).astype(np.float32)
+
+
+# ---------------------------------------------------------------- the list and the report
+
+def write_documents(video, work, clips, info, done, same):
+    from docx import Document
+    from docx.enum.section import WD_ORIENT
+    from docx.shared import Cm, Pt
+
+    def new(title):
+        d = Document()
+        page = d.sections[0]
+        page.orientation, page.page_width, page.page_height = WD_ORIENT.LANDSCAPE, Cm(29.7), Cm(21)
+        page.left_margin = page.right_margin = page.top_margin = page.bottom_margin = Cm(1.8)
+        d.styles["Normal"].font.name, d.styles["Normal"].font.size = "Calibri", Pt(11)
+        d.add_heading(title, 0)
+        return d
+
+    def table(d, head, rows, widths):
+        t = d.add_table(1, len(head), style="Light Grid Accent 1")
+        t.autofit = False
+        for column, width in zip(t.columns, widths):
+            column.width = Cm(width)
+        for cells, row in [(t.rows[0].cells, head)] + [(t.add_row().cells, x) for x in rows]:
+            for cell, text, width in zip(cells, row, widths):
+                cell.width, cell.text = Cm(width), str(text)
+        d.add_paragraph()
+
+    def minutes(s):
+        return f"{int(round(s)) // 60}:{int(round(s)) % 60:02}"
+
+    short, full = [c for c in clips if c["id"][0] == "H"], [c for c in clips if c["id"][0] == "Q"]
+    d = new("Clip list")
+    d.add_paragraph(f"Times are positions in the original recording: {video.name} ({minutes(info['length'])}).")
+    for name, group in ((f"Short highlights ({len(short)})", short), (f"Complete questions and answers ({len(full)})", full)):
+        d.add_heading(name, 1)
+        table(d, ["Clip", "Start", "End", "Length", "Title", "What it covers"],
+              [[c["id"], tc(c["start"])[:-1], tc(c["end"])[:-1], minutes(c["length"]), c["title"], c["about"]] for c in group],
+              [1.4, 2.7, 2.7, 1.7, 6.5, 11.1])
+    d.save(work.parent / "Clip list.docx")
+
+    notes = json.loads((work / "report.json").read_text(encoding="utf-8"))
+    d = new("Review and checks")
+    for heading, text in notes["sections"]:
+        d.add_heading(heading, 1)
+        for line in text if isinstance(text, list) else [text]:
+            d.add_paragraph(line, style="List Bullet" if isinstance(text, list) else None)
+    d.add_heading("Every question in the interview", 1)
+    table(d, ["Asked at", "Question", "Result"], notes["questions"], [2.4, 13.7, 10])
+    d.add_heading("Checks on the finished files", 1)
+    d.add_paragraph("The original recording was not changed: its digital fingerprint is the same before and after." if same else
+                    "WARNING: the original recording's digital fingerprint changed during the work.")
+    names = [row[0] for row in done[clips[0]["id"]]["checks"]]
+    results = {c["id"]: {n: ok for n, ok, _ in done[c["id"]]["checks"]} for c in clips}
+    table(d, ["Check", "Passed", "Not passed"], [[n, f"{sum(r[n] for r in results.values())} of {len(clips)}",
+                                                 ", ".join(i for i, r in results.items() if not r[n]) or "none"] for n in names], [15, 3, 8.1])
+    d.save(work.parent / "Report.docx")
+    print("Wrote Clip list.docx and Report.docx", flush=True)
 
 
 if __name__ == "__main__":
@@ -234,7 +372,7 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("step", choices=["listen", "look", "cut"])
     p.add_argument("video", type=Path)
-    p.add_argument("times", nargs="*")
+    p.add_argument("times", nargs="*", help="look: moments in the video. cut: only these clips, for example H01 Q03")
     p.add_argument("--terms", default="")
     o = p.parse_args()
     folder = o.video.absolute().parent / "_work"
@@ -243,3 +381,5 @@ if __name__ == "__main__":
         listen(o.video, folder, o.terms)
     elif o.step == "look":
         look(o.video, folder, o.times)
+    else:
+        cut(o.video, folder, o.times)

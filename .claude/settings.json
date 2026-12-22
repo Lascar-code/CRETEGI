@@ -1,5 +1,0 @@
-{
-  "permissions": {
-    "ask": ["Bash(uv run cretegi approve *)", "Bash(cretegi approve *)"]
-  }
-}
