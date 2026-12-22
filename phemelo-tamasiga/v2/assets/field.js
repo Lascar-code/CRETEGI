@@ -673,7 +673,7 @@
       gl.drawArrays(gl.TRIANGLES, 0, 3);
       gl.depthMask(true);
 
-      const solid = (s.uB === 2 && s.uT > .985) || (s.uA === 2 && s.uT < .015);
+      const solid = s.lines !== 0 && ((s.uB === 2 && s.uT > .985) || (s.uA === 2 && s.uT < .015));
       if (solid) {
         const n = 300;
         use("fill", { uSteps: n });

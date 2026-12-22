@@ -90,7 +90,7 @@
   const sheets = $$(".paper"), about = $("#about");
   let solid = sheets;                     /* what covers the picture completely */
   const box = { x: 0, y: 0, w: 1, h: 1 }, near = { ...box };
-  let foot = [0, 0, 0, 0], field, ids, view = {}, flying = false, nightTop = 0, contactTop = 0, heroH = 1, menuH = 64;
+  let foot = [0, 0, 0, 0], field, ids, view = {}, flying = false, nightTop = 0, contactTop = 0, heroH = 1, menuH = 64, homeY = 0;
 
   const load = (src) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
 
@@ -128,6 +128,8 @@
     nightTop = night.getBoundingClientRect().top + y;
     contactTop = contact.getBoundingClientRect().top + y;
     heroH = hero.offsetHeight;
+    const hut = $(".hut").getBoundingClientRect();
+    homeY = hut.top + y + hut.height * 330 / 360;      /* the ground the last house stands on */
     for (const c of cues) {
       const say = $(".say", c.el) || c.el, r = say.getBoundingClientRect();
       /* a view is reached when its caption is mid-screen, or on small screens at the bottom */
@@ -326,7 +328,7 @@
       uUp: v.up ?? 20, uMapUp: v.up ?? 40, uMapSeen: 1, uPick: picking() ? picked : 0, uGlow: 1,
       uFrom: 0, uSide: 1, uWide: 20, uNear: .0003, uClose: .0125, uLift: 1,
       uPit: [PIT[0], PIT[1], .0165, .0078 * (v.pit ? ease(clamp(v.pit)) : 0)],
-      uSky: [look ? (1 - look.horizon) / 2 * canvas.height : 0, v.sky ?? 0],
+      uSky: [past ? (homeY - y) * dpr : look ? (1 - look.horizon) / 2 * canvas.height : 0, v.sky ?? 0],
       uRing: [beside ? 7.5 : 5.2, v.rings?.[0] >= 1 ? 1 : ease(v.rings?.[0] ?? 0), v.rings?.[1] ?? 0, A.scene === 0 ? 0 : Math.min(1, .25 + (v.rings?.[0] ?? 0))],
       uTop: A.scene === 0 ? [menuH * .6 * dpr, menuH * .96 * dpr] : [-2, -1],
       /* the contact page keeps a clear ground behind its words */
@@ -411,6 +413,7 @@
     if (solid.some((el) => { const r = el.getBoundingClientRect(); return r.top <= 0 && r.bottom >= innerHeight; })) {
       follow();
       last = 0;
+      first = true;                        /* no catching up when the picture returns */
       return;
     }
     const idle = now - quiet > 1600 && power.lit && flood.began < 0;

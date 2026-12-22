@@ -96,8 +96,8 @@ main, .foot { position: relative; z-index: 1; }
 .bar { position: fixed; inset: 0 0 auto; z-index: 30; height: var(--bar); padding-inline: var(--side); display: flex; align-items: center; justify-content: space-between; gap: 24px; color: var(--ink); font: 400 .95rem/1.2 var(--sans); transition: background-color 260ms, color 160ms linear var(--d, 0ms); }
 .bar[data-over="ink"] { color: var(--on-ink); }
 .bar[data-over="paper"] { background: var(--cover); }
-.bar.is-past[data-over="ink"] { background: rgb(16 22 29 / .985); }
-.bar.is-past[data-over="sky"] { background: rgb(238 235 226 / .985); }
+.bar.is-past[data-over="ink"] { background: rgb(16 22 29 / .996); }
+.bar.is-past[data-over="sky"] { background: var(--cover); }
 .bar-id { position: relative; display: grid; overflow: clip; height: 44px; text-decoration: none; }
 .bar-id > span { grid-area: 1 / 1; display: flex; align-items: center; white-space: nowrap; transition: transform 460ms cubic-bezier(.3, .8, .2, 1), opacity 260ms; }
 .bar-name { font: 400 1.2rem/1 var(--serif); letter-spacing: -.01em; transform: translateY(110%); opacity: 0; }
