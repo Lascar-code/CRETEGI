@@ -1,7 +1,7 @@
 """Cut a podcast interview into short highlights and complete question-and-answer clips.
 
   python clips.py listen VIDEO [--terms "names, terms"]    write _work/transcript.txt: every sentence, numbered and timed
-  python clips.py look VIDEO 00:01:10 00:02:30 ...         write _work/frames.jpg: still frames at these times
+  python clips.py look VIDEO 00:01:10 00:02:30 ...         write _work/frames_01.jpg and so on: still frames at these times
   python clips.py cut VIDEO                                cut the clips listed in _work/clips.json, check every file,
                                                            and write the clip list and the report
 
@@ -168,12 +168,13 @@ def look(video, work, times):
         ImageDraw.Draw(im).text((6, 4), t, fill="white", stroke_width=3, stroke_fill="black", font_size=20)
         tiles.append(im)
     (work / "frame.png").unlink()
-    w, h, cols = *tiles[0].size, min(4, len(tiles))
-    page = Image.new("RGB", (w * cols, h * -(-len(tiles) // cols)))
-    for i, im in enumerate(tiles):
-        page.paste(im, (i % cols * w, i // cols * h))
-    page.save(work / "frames.jpg", quality=85)
-    print("Wrote", work / "frames.jpg")
+    w, h = tiles[0].size
+    for k in range(0, len(tiles), 12):  # Twelve to a sheet
+        page = Image.new("RGB", (w * 4, h * -(-len(tiles[k:k + 12]) // 4)))
+        for i, im in enumerate(tiles[k:k + 12]):
+            page.paste(im, (i % 4 * w, i // 4 * h))
+        page.save(work / f"frames_{k // 12 + 1:02}.jpg", quality=85)
+        print(f"frames_{k // 12 + 1:02}.jpg: {' '.join(times[k:k + 12])}", flush=True)
 
 
 # ---------------------------------------------------------------- cut

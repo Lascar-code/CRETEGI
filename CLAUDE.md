@@ -23,7 +23,8 @@ documents or services unless the user asks for them.
 4. Write `_work\clips.json`: `[{"id": "H01", "from": "S0014", "to": "S0022", "title": "...", "about": "..."}]`. `H` is a
    highlight, `Q` a complete exchange, numbered in the order of the interview. Choose by sentence number, never by typed time.
    To cut inside a long sentence, add `"starts_with": "a few words"` or `"ends_with": "a few words"`.
-5. `clips.py look VIDEO 00:12:00 ...` makes `_work\frames.jpg`. Look at the start, middle and end of every clip.
+5. `clips.py look VIDEO 00:12:00 ...` makes `_work\frames_01.jpg` and so on, twelve frames to a sheet. Ask for all times at once.
+   Look at the start, middle and end of every clip.
 6. Write `_work\report.json`: `{"sections": [["Heading", "text or list"]], "questions": [["00:01:10", "Question", "Q01, H02"]]}`.
    Include every question, also those not used, with the reason.
 7. `clips.py cut VIDEO` cuts, checks every file and writes both documents. `clips.py cut VIDEO H03` redoes one clip.
