@@ -152,7 +152,7 @@ truth.
 | Whole line, start to finish | Four clips cut, passed all 66 checks, and were delivered and tracked |
 | Things it must refuse | A cut without approval, an answer cut short, a highlight that is too short, sentences left unread: all refused |
 | A clip re-cut after its checks | Held back until checked again |
-| Four deliberately damaged clips | All four caught |
+| Six deliberate faults: cut mid-word, too quiet, black flash, sound missing, damaged file, end cut off | All six refused; the undamaged clip passed |
 | HDR, varying frame rate, interlaced, 4:3, upright phone, one voice per channel | Recognised and cut correctly; sound within 1 ms, picture on the right frame |
 | An hour-long recording | All 10,268 words with the right person; a 3-minute answer cut from 58 minutes in passed every check |
 
