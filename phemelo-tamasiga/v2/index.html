@@ -1,0 +1,1163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phemelo Tamasiga, energy economist</title>
+<meta name="description" content="Phemelo Tamasiga is an energy economist researching just energy transitions, climate finance, green industrial policy and critical minerals in Southern and Eastern Africa. Associate Professor at BUAN and Senior Researcher at IDOS.">
+<meta name="author" content="Phemelo Tamasiga">
+<meta name="theme-color" content="#10161d">
+
+<!-- If the site moves to another address, change it in these four places. -->
+<link rel="canonical" href="https://lascar-code.github.io/CRETEGI/phemelo-tamasiga/v2/">
+<meta property="og:url" content="https://lascar-code.github.io/CRETEGI/phemelo-tamasiga/v2/">
+<meta property="og:image" content="https://lascar-code.github.io/CRETEGI/phemelo-tamasiga/v2/assets/share.jpg">
+<!-- (the fourth is "url" and "image" in the block of structured data below) -->
+
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Phemelo Tamasiga, energy economist">
+<meta property="og:description" content="Who pays for, who works in and who gains from Africa’s energy transition. Follow one power line from the Congo River to the coalfields of South Africa.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A power line crossing a landscape drawn in engraved lines, beside the name Phemelo Tamasiga">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/literata.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="apple-touch-icon" href="assets/touch-icon.png">
+<script>
+  /* The page opens in the dark only if this browser can bring the light back: with WebGL 2,
+     without a wish for reduced motion, on a first visit, and not when a section was asked for. */
+  (function (r) {
+    r.className = "js";
+    var calm = matchMedia("(prefers-reduced-motion: reduce)").matches, been = false;
+    try { been = sessionStorage.getItem("power") === "on"; } catch (e) {}
+    r.classList.add(window.WebGL2RenderingContext && !calm && !been && !location.hash ? "dark" : "lit");
+    setTimeout(function () { if (!r.classList.contains("drawn")) { r.classList.remove("dark"); r.classList.add("lit"); } }, 6000);
+  })(document.documentElement);
+</script>
+<script defer src="assets/maps.js"></script>
+<script defer src="assets/field.js"></script>
+<script defer src="assets/journey.js"></script>
+<script defer src="assets/models.js"></script>
+<script defer src="assets/main.js"></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Phemelo Tamasiga",
+  "honorificPrefix": "Prof. Dr.",
+  "jobTitle": "Associate Professor, Critical Minerals and Energy Economics",
+  "email": "mailto:phemelo.tamasiga@gmail.com",
+  "url": "https://lascar-code.github.io/CRETEGI/phemelo-tamasiga/v2/",
+  "image": "https://lascar-code.github.io/CRETEGI/phemelo-tamasiga/v2/assets/portrait.jpg",
+  "affiliation": [
+    {"@type": "CollegeOrUniversity", "name": "Botswana University of Agriculture and Natural Resources"},
+    {"@type": "ResearchOrganization", "name": "German Institute of Development and Sustainability (IDOS)"},
+    {"@type": "ResearchOrganization", "name": "African Institute for Sustainable Energy and Systems Analysis (AISESA)"},
+    {"@type": "CollegeOrUniversity", "name": "University of Johannesburg"}
+  ],
+  "alumniOf": [
+    {"@type": "CollegeOrUniversity", "name": "Bielefeld University"},
+    {"@type": "CollegeOrUniversity", "name": "Université Paris 1 Panthéon-Sorbonne"},
+    {"@type": "CollegeOrUniversity", "name": "Oxford Brookes University"},
+    {"@type": "CollegeOrUniversity", "name": "University of Botswana"}
+  ],
+  "sameAs": [
+    "https://www.idos-research.de/en/phemelo-tamasiga",
+    "https://www.megatrends-afrika.de/en/researcher/phemelo-tamasiga",
+    "https://ideas.repec.org/f/pta583.html"
+  ],
+  "knowsAbout": ["Just energy transition", "Climate finance", "Energy economics", "Energy system modelling", "Critical minerals", "Green industrial policy", "International trade"]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#about">Skip to content</a>
+
+<header class="bar" id="bar" data-over="ink">
+  <a class="bar-id" href="#top">
+    <span class="bar-role">Energy economist<span class="bar-place">, Gaborone and Bonn</span></span>
+    <span class="bar-name">Phemelo Tamasiga</span>
+  </a>
+  <nav class="bar-nav" id="nav" aria-label="Sections">
+    <a href="#about">About</a>
+    <a href="#research">Research</a>
+    <a href="#publications">Publications</a>
+    <a href="#policy">Policy</a>
+    <a href="#career">Career</a>
+    <a href="#teaching">Teaching</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <button class="bar-menu" id="menu-open" type="button" aria-haspopup="dialog">Menu</button>
+  <span class="bar-line" aria-hidden="true"></span>
+</header>
+
+<dialog class="menu" id="menu" aria-label="Menu">
+  <button class="menu-close" type="button">Close</button>
+  <nav aria-label="Menu">
+    <a href="#about">About</a>
+    <a href="#research">Research <small>a journey</small></a>
+    <a href="#publications">Publications <small data-count="works">37 works</small></a>
+    <a href="#policy">Policy <small data-count="briefs">12 briefs</small></a>
+    <a href="#career">Career</a>
+    <a href="#teaching">Teaching</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</dialog>
+
+<!-- Every picture on this page is drawn on this canvas by the same 222 lines. -->
+<canvas class="field" id="field" aria-hidden="true"></canvas>
+
+<!-- Where the flight is right now -->
+<aside class="hud" id="hud" aria-hidden="true">
+  <svg viewBox="-94 -95 160 184"><path class="hud-land" d="M-69.8 -10.8L-81.7 -19.4L-91.1 -36.8L-86.7 -43L-86.6 -52.5L-82.4 -59.4L-73.4 -69.2L-64.2 -74.9L-61.8 -81.5L-52.6 -89.5L-45.3 -88L-37.2 -91.6L-20.8 -93.5L-17.7 -92.3L-20 -84.6L-2 -75.8L3.2 -82.2L19.1 -77.3L30.5 -78.2L32.6 -73.8L31.4 -69.5L26.9 -74.4L28 -71.8L39.2 -55.1L41.5 -46.6L56.4 -31.8L55.9 -29.3L60.5 -26.2L76.2 -30.1L71.3 -13.3L47.9 11.8L50.4 36.8L34.9 49.5L35.4 60.4L28.4 64.4L26.8 71.9L17.3 82L0.2 87.1L-3.4 85.4L-3.9 79.2L-10.8 67.8L-13.4 55.3L-19.6 45.2L-15.6 26.9L-20.2 12.7L-28.1 2.8L-26.5 -9.2L-28.8 -11.8L-35.2 -10.5L-39 -15.6L-69.8 -10.8ZM71.3 30L73.2 39.3L61.5 62.4L54.4 62.6L53.8 55.1L58.6 40.5L66.9 36.4L71.3 30Z"/><path class="hud-way" d="M-15.9 13.8L-13.5 13L-11.1 12.5L-8.6 12.4L-6.1 12.6L-3.6 13.1L-1.2 13.8L1.1 14.7L3.4 15.7L5.7 16.8L7.8 18L9.9 19.5L11.5 21.4L12.4 23.7L13.4 26L15.4 27.5L17.6 28.7L19.2 30.5L20 32.9L20.3 35.4L20.4 37.9L20.8 40.4L21.4 42.8L22 45.2L21.7 47.6L20.5 49.9L19.4 52.1L18.4 54.4L17.7 56.8L17.5 59.3L17.9 61.7L19 64L20.6 65.7"/><circle id="hud-dot" r="5.5"/></svg>
+  <p><b>km <span id="hud-km">0</span></b><span id="hud-place"></span><span id="hud-high"></span></p>
+</aside>
+<div class="pins" id="pins" aria-hidden="true">
+  <span data-at="Inga">Inga</span><span data-at="Kolwezi">Kolwezi</span><span data-at="Phokoje">Selebi-Phikwe</span><span data-at="Mpumalanga">Mpumalanga</span>
+</div>
+
+<main id="main">
+
+<!-- Opening -->
+<section class="hero" id="top" aria-labelledby="name" data-cue="face">
+  <div class="hero-art" id="portrait" role="img" aria-label="Portrait of Phemelo Tamasiga, drawn in engraved lines">
+    <img class="hero-still" src="assets/portrait-engraved.webp" alt="" loading="lazy">
+  </div>
+  <div class="hero-copy">
+    <h1 id="name">Phemelo <br>Tamasiga</h1>
+    <div class="hero-under">
+    <div class="hero-lit">
+    <p class="hero-lede">I study who pays for, who works in and who gains from Africa’s energy transition, following the money and the megawatts from coal fields and copper mines to the households and firms at the end of the line.</p>
+    <ul class="hero-posts">
+      <li><b>Associate Professor</b> Critical Minerals and Energy Economics, Botswana University of Agriculture and Natural Resources</li>
+      <li><b>Senior Researcher</b> German Institute of Development and Sustainability (IDOS), Bonn</li>
+      <li><b>Research Fellow</b> African Institute for Sustainable Energy and Systems Analysis, Dakar</li>
+      <li><b>Senior Research Associate</b> University of Johannesburg</li>
+    </ul>
+    </div>
+    <div class="outage">
+      <button class="hold" id="hold" type="button" aria-describedby="hold-help">
+        <svg viewBox="0 0 60 60" aria-hidden="true"><path d="M0 30H60"/></svg>
+        <span class="sr">Bring the power back</span>
+      </button>
+      <div>
+        <p class="outage-say">The power is out.</p>
+        <p id="hold-help">Press and hold to bring it back.</p>
+        <p class="hertz" id="hertz" aria-hidden="true">0.00 Hz</p>
+      </div>
+    </div>
+    </div>
+  </div>
+  <button class="photo-toggle" id="photo-toggle" type="button" aria-pressed="false"><span>See the photograph</span><span>Photo</span></button>
+</section>
+
+<!-- About. Notes sit in the margin on wide screens and open in place on small ones. -->
+<section class="about" id="about" aria-labelledby="about-h">
+  <h2 class="sr" id="about-h">About</h2>
+  <div class="essay">
+    <p class="essay-lead">I am an energy economist working on just energy transitions, climate policy and climate finance in Southern Africa. I am setting up the department of <a class="ref" href="#note-buan">Critical Minerals and Energy Economics</a><span class="note" id="note-buan" role="note">Botswana University of Agriculture and Natural Resources (BUAN), Gaborone. Associate Professor since June 2026.</span> at BUAN in Gaborone, and I am a Senior Researcher at the <a class="ref" href="#note-idos">German Institute of Development and Sustainability</a><span class="note" id="note-idos" role="note">IDOS, Bonn. Energy Transition and Sustainable Value Chains, since November 2023.</span> in Bonn. I also hold <a class="ref" href="#note-fellow">research fellowships</a><span class="note" id="note-fellow" role="note">At the African Institute for Sustainable Energy and Systems Analysis (AISESA), Dakar, and the University of Johannesburg.</span> in Dakar and Johannesburg.</p>
+    <p>Since 2023 much of my work has centred on South Africa’s Just Energy Transition. I look at what moving away from coal means for workers and skills, how localisation is playing out in renewable energy, how the just elements of the transition get financed, and how firms and public institutions respond to decarbonisation. The same questions carry over to Botswana, Zambia, Kenya, Uganda, Ghana and the wider power pools.</p>
+    <p>Before academia I spent several years in <a class="ref" href="#note-risk">risk management and transfer pricing</a><span class="note" id="note-risk" role="note">At Bertelsmann, KPMG and PwC.</span>, which still shapes how I read corporate disclosures and financing terms.</p>
+  </div>
+</section>
+
+<!-- Research: a flight along one real power line.
+     Each data-cue names a view in assets/journey.js. Move a caption and its stop moves with it. -->
+<section class="journey night" id="research" aria-labelledby="research-h">
+  <div class="cue is-dusk" data-cue="dusk"></div>
+
+  <div class="cue" data-cue="continent">
+    <div class="say is-wide">
+      <h2 id="research-h"><span class="sr">Research. </span>My work traces a single line, from the finance that enters an energy system to the people at its far end.</h2>
+      <p>This is Africa and Europe at night, drawn from satellite pictures. Where a line glows, there is electric light.</p>
+    </div>
+  </div>
+
+  <div class="cue" data-cue="people">
+    <div class="say">
+      <p class="figure">563 million</p>
+      <p>people in Sub-Saharan Africa live without electricity. Each ring is one million of them.</p>
+      <p class="told" id="country-told" role="status">Touch a country, or pick one, to see its numbers.</p>
+      <label class="chooser"><span class="sr">Country</span><select id="country"><option value="">Pick a country</option></select></label>
+    </div>
+  </div>
+
+  <div class="cue" data-cue="line">
+    <div class="say">
+      <p class="say-big">Here is one real line.</p>
+      <p>It runs from the Congo River to the coalfields of South Africa: about 3,700 kilometres, five countries, one connected grid. My three questions sit along it.</p>
+      <ol class="stops">
+        <li><a href="#who-gains"><b>Who gains?</b> Kolwezi, DR Congo</a></li>
+        <li><a href="#who-pays"><b>Who pays?</b> Selebi-Phikwe, Botswana</a></li>
+        <li><a href="#who-works"><b>Who works?</b> Mpumalanga, South Africa</a></li>
+      </ol>
+      <a class="act" href="#publications">Skip the journey</a>
+    </div>
+  </div>
+
+  <div class="cue is-long" data-cue="inga">
+    <div class="say">
+      <p class="say-place">Inga, DR Congo</p>
+      <p>The Congo River turns the turbines here. In 1982 a line was finished from this dam to the mines of Katanga, <a href="https://documents1.worldbank.org/curated/en/327301505398736839/pdf/ICR4002.pdf">1,700 kilometres away</a>.</p>
+    </div>
+  </div>
+  <div class="cue is-long" data-cue="debt">
+    <div class="say">
+      <p>It was budgeted at $250 million and cost about a billion. No other project <a href="https://www.internationalrivers.org/wp-content/uploads/sites/86/2020/05/inga_factsheet_eng_dec13.pdf">added more to the country’s debt</a>.</p>
+    </div>
+  </div>
+  <div class="cue is-long" data-cue="kasai">
+    <div class="say">
+      <p class="say-place">Kasaï</p>
+      <p>More than three in four Congolese have no electricity. The line was built for the mines, and it <a href="https://www.internationalrivers.org/wp-content/uploads/sites/86/2023/12/Inga-dam-fact-sheet-web.pdf">passes the villages by</a>.</p>
+      <p class="aside">Each dark house is a million people.</p>
+    </div>
+  </div>
+  <div class="cue is-long" data-cue="kolwezi">
+    <div class="say">
+      <p class="say-place">Kolwezi</p>
+      <p>Copper and cobalt. The DR Congo mines <a href="https://www.oecd.org/en/publications/critical-minerals-in-africa_53e5f664-en/full-report/component-5.html">over 70% of the world’s cobalt</a>.</p>
+    </div>
+  </div>
+
+  <!-- First question -->
+  <article class="sheet paper" id="who-gains" aria-labelledby="who-gains-h">
+    <svg class="ridge" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 101V85.3L0 85.3L6 85.2L13 85.0L19 84.7L25 85.7L32 85.5L38 79.8L44 76.7L51 77.6L57 76.0L63 68.4L70 59.9L76 56.2L82 56.6L89 56.6L95 60.2L101 62.2L108 63.0L114 62.8L120 62.4L127 63.1L133 64.5L139 65.9L146 63.8L152 58.0L158 52.1L165 49.3L171 48.9L177 48.4L184 48.8L190 50.0L196 52.5L203 56.2L209 59.5L215 60.1L222 57.9L228 57.0L234 59.9L241 64.7L247 68.0L253 67.6L259 65.0L266 63.8L272 66.4L278 69.3L285 72.2L291 71.9L297 69.6L304 67.4L310 66.6L316 64.4L323 57.7L329 50.7L335 50.1L342 54.1L348 60.6L354 66.4L361 68.0L367 64.9L373 62.3L380 63.9L386 66.4L392 64.5L399 60.2L405 56.6L411 53.9L418 51.8L424 51.2L430 51.1L437 51.2L443 52.0L449 54.6L456 58.3L462 61.3L468 62.7L475 62.1L481 60.1L487 59.0L494 59.7L500 62.5L506 64.5L513 63.8L519 61.0L525 58.9L532 58.4L538 58.6L544 58.2L551 57.4L557 56.5L563 55.7L570 54.8L576 54.3L582 54.1L589 54.0L595 52.5L601 50.5L608 48.4L614 47.3L620 46.4L627 45.7L633 45.2L639 44.9L646 44.9L652 45.3L658 45.4L665 44.6L671 42.8L677 40.4L684 37.9L690 36.4L696 36.5L703 38.1L709 39.6L715 39.7L722 38.7L728 37.6L734 37.6L741 38.1L747 38.0L753 36.5L759 34.7L766 34.3L772 35.2L778 36.3L785 36.1L791 35.0L797 33.5L804 31.7L810 29.7L816 27.8L823 26.4L829 25.1L835 24.4L842 24.2L848 24.1L854 23.5L861 22.3L867 21.6L873 21.6L880 22.3L886 23.3L892 25.1L899 28.6L905 33.6L911 38.5L918 40.7L924 39.7L930 37.2L937 35.4L943 34.9L949 34.5L956 33.0L962 32.6L968 34.5L975 33.5L981 26.9L987 15.8L994 9.1L1000 6.6L1000 101Z"/></svg>
+    <p class="ridge-note wrap">The edge of this sheet is the ground from Inga to Kolwezi, between about 250 and 1,350 metres high.</p>
+    <div class="wrap">
+      <header class="sheet-head">
+        <h3 id="who-gains-h">Who gains?</h3>
+        <p class="lead">You are the minister of mines. A tonne of copper leaves the country. Every line below is a hundred dollars of it. Set the rules and see who gets what.</p>
+      </header>
+      <div class="play" id="play-gains">
+        <figure class="piles">
+          <canvas role="img" aria-label="The price of a tonne of copper as a hundred lines, shared between costs, the state and the company"></canvas>
+          <figcaption>
+            <span><b id="g-cost">$6,000</b> Getting it out</span>
+            <span><b id="g-state">$1,700</b> The state</span>
+            <span><b id="g-company">$2,300</b> The company</span>
+          </figcaption>
+        </figure>
+        <div class="levers">
+          <div class="lever"><label for="g-price">Copper price, a tonne</label><output id="g-price-out" for="g-price">$10,000</output><input id="g-price" type="range" min="4000" max="14000" step="250" value="10000"></div>
+          <div class="lever"><label for="g-royalty">Royalty on every sale</label><output id="g-royalty-out" for="g-royalty">3.5%</output><input id="g-royalty" type="range" min="0" max="20" step="0.5" value="3.5"></div>
+          <div class="lever"><label for="g-tax">Tax on profit</label><output id="g-tax-out" for="g-tax">30%</output><input id="g-tax" type="range" min="0" max="60" step="1" value="30"></div>
+          <div class="lever"><label for="g-share">The state’s free share</label><output id="g-share-out" for="g-share">10%</output><input id="g-share" type="range" min="0" max="60" step="1" value="10"></div>
+          <label class="tick"><input id="g-away" type="checkbox"><span>Half the profit is booked abroad</span></label>
+          <p class="verdict" id="g-say" role="status">After costs there is $4,000 to share. The state gets 43% of it. If the price rises by $1,000, $390 of that goes to the state.</p>
+          <div class="presets" role="group" aria-label="Try other rules">
+            <button type="button" data-rules="3.5 30 10" aria-pressed="true">DR Congo’s mining code</button>
+            <button type="button" data-rules="15 0 0" aria-pressed="false">Royalty only</button>
+            <button type="button" data-rules="0 45 0" aria-pressed="false">Profit tax only</button>
+            <button type="button" data-rules="3.5 30 50" aria-pressed="false">Half state-owned</button>
+          </div>
+        </div>
+        <details class="how"><summary>How this is worked out</summary>
+          <p>The $6,000 for mining, smelting, transport and machines is an assumption. The starting rules are those of the DR Congo’s 2018 mining code for copper: <a href="https://www.iai.it/sites/default/files/iaip2611.pdf">a royalty of 3.5%, a profit tax of 30% and a free share of 10%</a>. Its extra tax on windfall profits is left out, and so are loans and time. “Booked abroad” halves the profit the state can tax and share in.</p>
+        </details>
+      </div>
+      <div class="study">
+        <div>
+          <h4>Critical minerals and value capture</h4>
+          <p>Copper, cobalt, lithium and PGMs in Southern and Eastern Africa. Beneficiation, export bans, fiscal benefit-sharing and the strategies of external powers set against African agency.</p>
+          <p class="tags">Zambia, Zimbabwe, DRC Copperbelt</p>
+        </div>
+        <div>
+          <h4>Trade, value chains and green industry</h4>
+          <p>International trade, FDI and global value chains, from my doctoral work on heterogeneous firms to green industrial policy, carbon transparency and ESG disclosure in supply chains.</p>
+          <p class="tags">GVCs, green industrial policy, AfCFTA</p>
+        </div>
+        <ul class="start" aria-label="Start with">
+          <li><a href="https://www.idos-research.de/en/others-publications/article/africas-critical-minerals-for-the-energy-transition-strategies-of-external-powers-and-african-agency/">Africa’s critical minerals for the energy transition</a> <span>Megatrends Afrika, 2025</span></li>
+          <li><a href="#from-extraction-to-industrial-transformation">From extraction to industrial transformation</a> <span>Annual report chapter, 2025</span></li>
+          <li><a href="https://doi.org/10.1007/s10668-023-03952-0">Green industrial policy as an enabler of the transition to sustainability</a> <span>Environment, Development and Sustainability, 2023</span></li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <div class="cue is-gap" data-cue="kolwezi"></div>
+  <div class="cue is-long" data-cue="copperbelt">
+    <div class="say">
+      <p class="say-place">The Copperbelt, Zambia</p>
+      <p>Two wires have become three. From Kolwezi on, the current is alternating, and the grid is shared.</p>
+    </div>
+  </div>
+  <div class="cue is-long" data-cue="lusaka">
+    <div class="say">
+      <p class="say-place">Lusaka</p>
+      <p>Seventeen expert interviews on critical minerals were done here. See the brief on <a href="https://doi.org/10.18449/2026MTA-PB54">Zambia’s critical minerals agenda</a>.</p>
+    </div>
+  </div>
+  <div class="cue is-long" data-cue="kariba">
+    <div class="say">
+      <p class="say-place">Kariba</p>
+      <p>Two countries, one lake. The grids of Zambia and Zimbabwe <a href="https://www.irena.org/-/media/Files/IRENA/Agency/Presentations/Regional-focus/2017/Apr/SAPP.pdf">have met here since the 1960s</a>.</p>
+    </div>
+  </div>
+  <div class="cue is-long" data-cue="dawn">
+    <div class="say">
+      <p class="say-place">Botswana, sunrise</p>
+      <p><a href="https://documents1.worldbank.org/curated/en/466331592817725242/pdf/Global-Photovoltaic-Power-Potential-by-Country.pdf">Few countries</a> get more electricity out of a solar panel than this one.</p>
+    </div>
+  </div>
+  <div class="cue is-gap" data-cue="noon"></div>
+
+  <!-- Second question -->
+  <article class="sheet paper" id="who-pays" aria-labelledby="who-pays-h">
+    <svg class="ridge" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 101V24.8L0 24.8L7 25.4L14 25.5L21 24.4L28 22.6L34 21.7L41 20.9L48 19.2L55 15.7L62 11.5L69 8.3L76 8.1L83 11.7L90 16.5L97 21.9L103 26.5L110 30.3L117 31.6L124 30.6L131 28.2L138 25.4L145 23.1L152 22.9L159 24.7L166 26.8L172 28.1L179 28.7L186 29.7L193 29.9L200 28.9L207 26.7L214 24.7L221 23.0L228 21.9L234 22.0L241 23.3L248 25.5L255 27.8L262 29.2L269 29.9L276 30.6L283 31.4L290 32.4L297 33.1L303 33.6L310 33.5L317 32.1L324 30.1L331 28.9L338 29.8L345 31.7L352 33.0L359 33.0L366 32.9L372 33.1L379 33.6L386 33.9L393 34.1L400 34.2L407 34.4L414 35.8L421 37.3L428 36.8L434 34.7L441 34.1L448 36.2L455 38.0L462 36.3L469 32.3L476 30.5L483 33.8L490 41.9L497 51.6L503 60.3L510 66.3L517 69.8L524 74.2L531 78.9L538 82.3L545 81.5L552 80.9L559 83.1L566 85.0L572 81.6L579 72.1L586 63.4L593 60.9L600 63.7L607 66.5L614 66.3L621 64.2L628 61.7L634 59.6L641 58.1L648 57.7L655 58.2L662 58.6L669 58.2L676 56.9L683 55.3L690 51.8L697 46.1L703 39.9L710 36.3L717 35.6L724 34.9L731 32.8L738 30.7L745 29.8L752 29.9L759 30.3L766 31.1L772 31.5L779 29.9L786 26.8L793 24.2L800 23.0L807 23.0L814 23.6L821 24.3L828 24.7L834 24.4L841 23.0L848 21.2L855 19.3L862 18.0L869 17.4L876 18.9L883 22.7L890 28.3L897 33.4L903 37.0L910 39.7L917 42.8L924 45.9L931 48.3L938 50.0L945 51.0L952 52.2L959 53.0L966 54.0L972 54.8L979 55.6L986 56.8L993 57.8L1000 58.6L1000 101Z"/></svg>
+    <p class="ridge-note wrap">The edge of this sheet is the ground from Kolwezi to Selebi-Phikwe, between about 450 and 1,600 metres high.</p>
+    <div class="wrap">
+      <header class="sheet-head">
+        <h3 id="who-pays-h">Who pays?</h3>
+        <p class="lead">Two solar parks, same panels, same price. One stands near Munich. The other stands in Botswana, where the sun makes 59% more electricity.</p>
+      </header>
+      <div class="play" id="play-pays">
+        <div class="ask">
+          <p class="ask-q">Where does solar power cost less?</p>
+          <div class="presets is-big" role="group" aria-label="Your guess">
+            <button type="button" data-guess="munich" aria-pressed="false">Near Munich</button>
+            <button type="button" data-guess="botswana" aria-pressed="false">In Botswana</button>
+          </div>
+          <p class="verdict" id="p-verdict" role="status"></p>
+        </div>
+        <figure class="piles is-two">
+          <div class="stage">
+          <canvas role="img" aria-label="The cost of a kilowatt-hour as lines of a tenth of a cent: panels, upkeep and interest, near Munich and in Botswana"></canvas>
+          <div class="pile" data-pile="munich">
+            <p data-part="interest"><b>1.3</b> interest</p><p data-part="upkeep"><b>1.2</b> upkeep</p><p data-part="panel"><b>2.3</b> panels</p>
+          </div>
+          <div class="pile" data-pile="botswana">
+            <p data-part="interest"><b>3.2</b> interest</p><p data-part="upkeep"><b>0.7</b> upkeep</p><p data-part="panel"><b>1.5</b> panels</p>
+          </div>
+          </div>
+          <figcaption>
+            <span data-pile="munich"><b><output>4.8</output> cents</b> a kilowatt-hour near Munich</span>
+            <span data-pile="botswana"><b><output>5.4</output> cents</b> a kilowatt-hour in Botswana</span>
+          </figcaption>
+        </figure>
+        <div class="levers is-later">
+          <div class="lever"><label for="p-rate">Interest in Botswana</label><output id="p-rate-out" for="p-rate">12.0%</output><input id="p-rate" type="range" min="2" max="16" step="0.1" value="12"></div>
+          <div class="presets" role="group" aria-label="Try a rate">
+            <button type="button" data-rate="3.8">Europe’s rate, 3.8%</button>
+            <button type="button" data-rate="12">Africa’s rate, 12%</button>
+          </div>
+          <p class="verdict" id="p-say" role="status">Botswana has 59% more sun and still pays 12% more. Interest is 59% of the price.</p>
+          <p>The panels cost the same. The money does not. Guarantees, concessional loans and Africa’s own pension funds are ways of moving that slider.</p>
+        </div>
+        <details class="how"><summary>How this is worked out</summary>
+          <p>The price of the park is spread over 25 years with interest, 2% a year is added for upkeep, and the sum is divided by the electricity made. Both parks cost <a href="https://www.irena.org/Digital-Report/Renewable-Power-Generation-Costs-in-2024">$691 per kilowatt, the world average in 2024</a>. Interest is the cost of capital IRENA assumed in the same report: 3.8% in Europe, 12% in Africa. Sunshine is from the <a href="https://globalsolaratlas.info/detail?r=BWA">Global Solar Atlas</a>: 1,185 kilowatt-hours a year per kilowatt at Garching near Munich, 1,883 on average in Botswana. Upkeep is an assumption. Grid, land and taxes are left out.</p>
+        </details>
+      </div>
+      <div class="study">
+        <div>
+          <h4>Climate and transition finance</h4>
+          <p>De-risking, concessional and public finance, debt, guarantees and the power-sector financing gap. I track who carries the risk and what it does to tariffs and fiscal space.</p>
+          <p class="tags">De-risking, JETPs, domestic capital</p>
+        </div>
+        <div>
+          <h4>Climate policy and governance</h4>
+          <p>NDCs, Long-Term Strategies and Just Transition frameworks, and the gaps between what is pledged and what gets implemented. Includes work on the ICJ advisory opinion and its meaning for African states.</p>
+          <p class="tags">NDCs, LTS, implementation</p>
+        </div>
+        <ul class="start" aria-label="Start with">
+          <li><a href="https://www.idos-research.de/en/others-publications/article/financing-south-africas-energy-transition-making-the-just-aspects-count-more/">Financing South Africa’s energy transition</a> <span>IDDRI, 2025</span></li>
+          <li><a href="https://doi.org/10.3390/su151713036">Is Africa left behind in the global climate finance architecture?</a> <span>Sustainability, 2023</span></li>
+          <li><a href="https://www.megatrends-afrika.de/en/publication/mta-spotlight-58-icjs-opinion-on-climate-change-and-implications-for-african-countries">From principle to obligation</a> <span>Megatrends Afrika, 2025</span></li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <div class="cue is-gap" data-cue="noon"></div>
+  <div class="cue is-long" data-cue="matimba">
+    <div class="say is-day">
+      <p class="say-place">Matimba, South Africa</p>
+      <p>Since 1995 <a href="https://www.irena.org/-/media/Files/IRENA/Agency/Presentations/Regional-focus/2017/Apr/SAPP.pdf">a 400 kV line</a> has tied this coal station to Zimbabwe, by way of Botswana.</p>
+    </div>
+  </div>
+  <div class="cue is-long" data-cue="coal">
+    <div class="say">
+      <p class="say-place">Mpumalanga, sunset</p>
+      <p>Coal country. Each tower is one of twelve power stations, sized by its capacity.</p>
+    </div>
+  </div>
+
+  <!-- Third question -->
+  <article class="sheet paper" id="who-works" aria-labelledby="who-works-h">
+    <svg class="ridge" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 101V82.7L0 82.7L19 81.2L38 78.7L58 76.8L77 76.4L96 77.4L115 80.0L135 80.2L154 77.7L173 75.7L192 76.3L212 77.8L231 78.7L250 81.0L269 84.6L288 87.2L308 87.2L327 85.3L346 82.9L365 81.9L385 80.9L404 76.5L423 67.6L442 63.8L462 62.5L481 58.4L500 45.4L519 27.3L538 16.2L558 19.4L577 34.8L596 47.6L615 50.3L635 50.6L654 55.7L673 62.0L692 64.2L712 63.2L731 62.2L750 61.6L769 59.4L788 54.6L808 47.4L827 39.4L846 32.0L865 26.5L885 23.2L904 21.2L923 19.4L942 16.5L962 12.4L981 8.6L1000 6.7L1000 101Z"/></svg>
+    <p class="ridge-note wrap">The edge of this sheet is the ground from Selebi-Phikwe to Mpumalanga, between about 800 and 1,650 metres high.</p>
+    <div class="wrap">
+      <header class="sheet-head">
+        <h3 id="who-works-h">Who works?</h3>
+        <p class="lead">A hundred lines set out from the coal mines. Each stands for about 760 of South Africa’s mining jobs in coal. To reach the other side, five things have to hold, one after another.</p>
+      </header>
+      <div class="play" id="play-works">
+        <figure class="gates">
+          <p class="gate-n" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></p>
+          <canvas role="img" aria-label="A hundred lines crossing five gates. Some stop at each gate."></canvas>
+          <figcaption><span>Leaving coal</span><span><b id="w-arrive">20</b> arrive</span></figcaption>
+        </figure>
+        <div class="links">
+          <div class="link"><label for="w-1"><span class="link-n" aria-hidden="true">1</span> <span class="link-name">Skills</span></label><output for="w-1">80%</output><input id="w-1" type="range" min="10" max="100" step="5" value="80"><p class="link-gain">+2.5 lines for ten more points</p></div>
+          <div class="link"><label for="w-2"><span class="link-n" aria-hidden="true">2</span> <span class="link-name">New jobs</span></label><output for="w-2">70%</output><input id="w-2" type="range" min="10" max="100" step="5" value="70"><p class="link-gain">+2.9 lines for ten more points</p></div>
+          <div class="link is-best"><label for="w-3"><span class="link-n" aria-hidden="true">3</span> <span class="link-name">Social protection</span></label><output for="w-3">50%</output><input id="w-3" type="range" min="10" max="100" step="5" value="50"><p class="link-gain">+4.0 lines for ten more points</p></div>
+          <div class="link"><label for="w-4"><span class="link-n" aria-hidden="true">4</span> <span class="link-name">Local industry</span></label><output for="w-4">80%</output><input id="w-4" type="range" min="10" max="100" step="5" value="80"><p class="link-gain">+2.5 lines for ten more points</p></div>
+          <div class="link"><label for="w-5"><span class="link-n" aria-hidden="true">5</span> <span class="link-name">Finance</span></label><output for="w-5">90%</output><input id="w-5" type="range" min="10" max="100" step="5" value="90"><p class="link-gain">+2.2 lines for ten more points</p></div>
+          <p class="verdict" id="w-say" role="status">The next ten points do most good in social protection, the weakest link. Spending them on the strongest does least.</p>
+          <div class="presets">
+            <button type="button" id="w-level">Set all five to 90%</button>
+            <button type="button" id="w-reset">Start again</button>
+          </div>
+        </div>
+        <details class="how"><summary>How this is worked out</summary>
+          <p>This illustrates <a href="https://doi.org/10.2307/2118400">Michael Kremer’s O-ring theory</a> (1993): when every step is needed, strengths multiply instead of adding up. The percentages are there to be played with. They are not estimates, and not results of the paper named below. South Africa has <a href="https://www.dbsa.org/sites/default/files/media/documents/2026-03/South%20Africa%27s%20Energy%20Sector%20Investment%20Requirements%20to%20Achieve%20Energy%20Security%20and%20Net%20Zero%20Goals%20by%202050%20-%20Socio-Economic%20Impact%20Study.pdf">about 76,406 coal-mining jobs, 87% of them in Mpumalanga</a>.</p>
+        </details>
+      </div>
+      <div class="study">
+        <div>
+          <h4>Just transitions in coal economies</h4>
+          <p>What leaving coal means for workers, skills, localisation and social protection, with South Africa’s Mpumalanga as the main case and an O-ring view of where the transition breaks.</p>
+          <p class="tags">South Africa JET, skills, social protection</p>
+        </div>
+        <ul class="start" aria-label="Start with">
+          <li><a href="https://doi.org/10.18449/2025MTA-PB39">Workforce transition in South Africa’s just energy transition</a> <span>Megatrends Afrika, 2025</span></li>
+          <li><a href="https://doi.org/10.18449/2025MTA-PB43">Building domestic capacity</a> <span>Megatrends Afrika, 2025</span></li>
+          <li><a href="#from-weak-links-to-binding-constraints">From weak links to binding constraints</a> <span>Under revision</span></li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <article class="methods paper" id="methods" aria-labelledby="methods-h">
+    <div class="wrap">
+      <header class="sheet-head">
+        <h3 id="methods-h">How I find out</h3>
+        <p class="lead">At the top of this page the power was out. This is a model in miniature. Can you keep the lights on for one day?</p>
+      </header>
+      <div class="play" id="play-lights">
+        <figure class="day-chart">
+          <canvas role="img" aria-label="Twenty-four hours of electricity as lines of one gigawatt each. Hours that cannot be supplied are black."></canvas>
+          <p class="hours" aria-hidden="true"><span>Midnight</span><span>6:00</span><span>Noon</span><span>18:00</span></p>
+          <figcaption><span class="is-coal">Coal</span><span class="is-sun">Sun</span><span class="is-battery">Batteries</span><span class="is-dark">Dark</span></figcaption>
+        </figure>
+        <div class="levers">
+          <div class="lever"><label for="l-coal">Coal stations</label><output id="l-coal-out" for="l-coal">28 GW</output><input id="l-coal" type="range" min="0" max="36" step="1" value="28"></div>
+          <div class="lever"><label for="l-sun">Solar parks</label><output id="l-sun-out" for="l-sun">12 GW</output><input id="l-sun" type="range" min="0" max="90" step="2" value="12"></div>
+          <div class="lever"><label for="l-store">Batteries</label><output id="l-store-out" for="l-store">0 GWh</output><input id="l-store" type="range" min="0" max="240" step="5" value="0"></div>
+          <p class="score"><b id="l-dark">6</b> <span id="l-dark-unit">hours in the dark</span></p>
+          <p class="verdict" id="l-say" role="status">Most of the dark hours come after sunset, when everyone is home and the panels are not.</p>
+        </div>
+        <details class="how"><summary>How this is worked out</summary>
+          <p>Every line is one gigawatt for one hour. The day is invented, in the shape of a winter day in South Africa, with a small peak in the morning and a high one in the evening. The sun is used first, then coal, which can run between 40% and 100% of its capacity. Batteries fill up when there is power to spare, empty over four hours and lose a tenth on the way. Wind, water, imports, breakdowns and prices are left out. Tools such as OSeMOSYS and FlexTool do this for every hour, technology and decade at once.</p>
+        </details>
+      </div>
+      <div class="study">
+        <div>
+          <h4>Energy system modelling</h4>
+          <p>OSeMOSYS, MUIO, MINFIN and CGE models for Botswana, South Africa, Kenya, Uganda, Ghana and the power pools, with political economy built into the scenarios rather than added afterwards.</p>
+          <p class="tags">OSeMOSYS, MUIO, CGE, CLEWs</p>
+        </div>
+        <div>
+          <h4>Documents, interviews and econometrics</h4>
+          <p>Policy and document analysis, key-informant interviews, and survey and panel econometrics. Recent fieldwork includes 13 key-informant interviews in Nairobi on electricity pricing and 17 expert interviews in Lusaka on critical minerals.</p>
+        </div>
+        <ul class="start" aria-label="Start with">
+          <li><a href="https://doi.org/10.1016/j.rset.2026.100172">From energy model outputs to policy uptake</a> <span>Renewable and Sustainable Energy Transition, 2026</span></li>
+        </ul>
+      </div>
+      <div class="kits">
+        <details class="kit">
+          <summary>Tools and recent training</summary>
+          <dl class="tools">
+            <div><dt>Energy and financial modelling</dt><dd>OSeMOSYS, MUIO, FlexTool, MINFIN, FINCORE, FINTRACK, CGE</dd></div>
+            <div><dt>Statistics and econometrics</dt><dd>R, Stata, EViews, Python</dd></div>
+            <div><dt>Literature and text analysis</dt><dd>Biblioshiny, VOSviewer</dd></div>
+            <div><dt>Data and databases</dt><dd>SQL, Power BI, Orbis, Thomson Reuters, RiskCalc</dd></div>
+            <div><dt>Writing and computation</dt><dd>LaTeX, Mathematica</dd></div>
+          </dl>
+          <ul class="training">
+            <li><span>July 2026</span> Energy Modelling Platform (Global), ICTP Trieste</li>
+            <li><span>February 2026</span> Energy Modelling Platform for Africa, OSeMOSYS, University of Cape Town</li>
+            <li><span>October 2025</span> Financial modelling with MINFIN, FINTRACK and FINCORE, Climate Compatible Growth</li>
+            <li><span>October 2025</span> Energy and flexibility modelling (OSeMOSYS, FlexTool), Climate Compatible Growth</li>
+            <li><span>September 2025</span> Modelling, policy and political economy, Climate Compatible Growth</li>
+            <li><span>December 2021</span> Machine learning on TensorFlow, Bertelsmann Technology Scholarship</li>
+          </ul>
+        </details>
+        <details class="kit" id="sources">
+          <summary>Where the pictures on this page come from</summary>
+          <dl class="tools">
+            <div><dt>Night lights</dt><dd>NASA satellite imagery, prepared by <a href="https://www.solarsystemscope.com/textures/">Solar System Scope</a> (CC BY 4.0).</dd></div>
+            <div><dt>Ground</dt><dd>Real terrain from Natural Earth, on an equal-area map. Hills are raised, and pylons, towers and the pit at Kolwezi are drawn far larger than life.</dd></div>
+            <div><dt>People without power</dt><dd><a href="https://trackingsdg7.esmap.org/sites/default/files/download-documents/SDG7-Report2026-0623-V4-4Web.pdf">Tracking SDG 7, 2026</a>: 563 million in Sub-Saharan Africa in 2024. Shared between countries with World Bank access rates and population, then placed where people live, roughly. Sudan’s 17 million, which the UN counts with Northern Africa, are drawn as well.</dd></div>
+            <div><dt>The line</dt><dd>Drawn between known stations, not surveyed: Inga, Kamina and Kolwezi, then Karavia, Kariba, Insukamini, Phokoje and Matimba on the grid of the <a href="https://www.irena.org/-/media/Files/IRENA/Agency/Presentations/Regional-focus/2017/Apr/SAPP.pdf">Southern African Power Pool</a>.</dd></div>
+            <div><dt>Coal stations</dt><dd>Positions and sizes from the <a href="https://datasets.wri.org/datasets/global-power-plant-database">Global Power Plant Database</a> of the World Resources Institute (CC BY 4.0). Kusile is shown at its full 4,800 megawatts.</dd></div>
+            <div><dt>Electricity per person</dt><dd><a href="https://github.com/owid/energy-data">Our World in Data</a>, demand per person in 2024 (Botswana, DR Congo) and 2025 (Germany).</dd></div>
+          </dl>
+        </details>
+      </div>
+    </div>
+  </article>
+</section>
+
+<!-- Publications: three wires, one for each field, run down the page. Every work is connected to one.
+     To add a work: copy an <li class="work"> block into the right year and edit it.
+       data-field   energy, trade or food
+       data-kind    article, chapter, paper (working paper) or review
+     Counts, wires, filters and citations all read from here. -->
+<section class="publications paper" id="publications" aria-labelledby="publications-h">
+  <div class="wrap">
+    <div class="open">
+      <h2 id="publications-h">Publications</h2>
+      <p class="lead"><span id="tally">Twenty-six journal articles, four book chapters and four working papers, with three more under review.</span> Three wires run through them, one for each field.</p>
+    </div>
+    <div class="index-tools" id="index-tools" hidden>
+      <div class="breakers" id="breakers" role="group" aria-label="Switch fields on and off"></div>
+      <label class="find"><span class="sr">Search publications</span>
+        <input id="find" type="search" placeholder="Search title, co-author or journal" autocomplete="off" spellcheck="false"></label>
+    </div>
+    <div class="index" id="index">
+      <svg class="wires" id="wires" aria-hidden="true"></svg>
+      <section class="year" data-year="In review">
+        <h3 class="year-name">In review</h3>
+        <ol class="works">
+          <li class="work" id="from-weak-links-to-binding-constraints" data-field="energy" data-kind="review">
+            <h4 class="work-title">From weak links to binding constraints<span class="sr">: </span><span class="sub">Applying Kremer’s O-ring theory to workers, skills and social protection in South Africa’s Just Energy Transition</span></h4>
+            <p class="work-by"><b>Tamasiga, P.</b>, Wabukala, B. M., Chapungu, L., et al.</p>
+            <p class="work-in">Under revision</p>
+          </li>
+          <li class="work" id="debt-risk-and-power" data-field="energy" data-kind="review">
+            <h4 class="work-title">Debt, risk and power<span class="sr">: </span><span class="sub">The political economy of climate finance for energy transitions in Africa</span></h4>
+            <p class="work-by">Omukuti, J., Somavilla, L., Baker, L., Diemuodeke, O., Isah, A., Prempeh, S., <b>Tamasiga, P.</b>, &amp; Tunge, T.</p>
+            <p class="work-in">Under review at <cite>Energy and Climate Change</cite></p>
+          </li>
+          <li class="work" id="the-ballot-and-the-bill" data-field="energy" data-kind="review">
+            <h4 class="work-title">The ballot and the bill<span class="sr">: </span><span class="sub">Electricity pricing and inequality in Kenya from key-informant interviews and Afrobarometer data</span></h4>
+            <p class="work-by"><b>Tamasiga, P.</b>, Kamau, A. W., Gitari, B. M., &amp; Wabukala, B. M.</p>
+            <p class="work-in">Under revision</p>
+          </li>
+        </ol>
+      </section>
+      <section class="year" data-year="2026">
+        <h3 class="year-name">2026</h3>
+        <ol class="works">
+          <li class="work" id="from-energy-model-outputs-to-policy-uptake" data-field="energy" data-kind="article">
+            <h4 class="work-title"><a href="https://doi.org/10.1016/j.rset.2026.100172">From energy model outputs to policy uptake<span class="sr">: </span><span class="sub">Political economy-informed energy system modelling in developing countries</span></a></h4>
+            <p class="work-by"><b>Tamasiga, P.</b>, Wabukala, B. M., Gitari, B. M., Nthubu, B., Kasyoka, K., &amp; Njobvu, C.</p>
+            <p class="work-in"><cite>Renewable and Sustainable Energy Transition</cite></p>
+          </li>
+          <li class="work" id="urbanization-and-energy-transition-in-developing" data-field="energy" data-kind="article">
+            <h4 class="work-title"><a href="https://doi.org/10.1016/j.cosust.2026.101608">Urbanization and energy transition in developing countries<span class="sr">: </span><span class="sub">Examining the interplay of social cohesion and social innovation in facilitating low-carbon energy transitions</span></a></h4>
+            <p class="work-by"><b>Tamasiga, P.</b>, Onyeaka, H., Mogomotsi, G., &amp; Mogomotsi, P.</p>
+            <p class="work-in"><cite>Current Opinion in Environmental Sustainability</cite></p>
+          </li>
+          <li class="work" id="global-food-value-chains-demand-and-supply-dynam" data-field="trade" data-kind="chapter">
+            <h4 class="work-title"><a href="https://doi.org/10.1007/978-3-032-11623-9_5">Global food value chains demand and supply dynamics and policy implications</a></h4>
+            <p class="work-by"><b>Tamasiga</b> and Onyeaka</p>
+            <p class="work-in">Chapter in <cite>Global Food Value Chains</cite>, Springer Nature</p>
+          </li>
+          <li class="work" id="trade-agreements-and-global-food-value-chains" data-field="trade" data-kind="chapter">
+            <h4 class="work-title"><a href="https://doi.org/10.1007/978-3-032-11623-9_7">Trade agreements and global food value chains<span class="sr">: </span><span class="sub">WTO negotiations and mega-FTA impact</span></a></h4>
+            <p class="work-by"><b>Tamasiga</b>, Mogomotsi, Mogomotsi and Ouassou</p>
+            <p class="work-in">Chapter in <cite>Global Food Value Chains</cite>, Springer Nature</p>
+          </li>
+          <li class="work" id="food-price-shock-transmission-through-sme-export" data-field="trade" data-kind="chapter">
+            <h4 class="work-title"><a href="https://doi.org/10.1007/978-3-032-11623-9_8">Food price shock transmission through SME exporting networks<span class="sr">: </span><span class="sub">A Bayesian GVAR approach</span></a></h4>
+            <p class="work-by">Ouassou and <b>Tamasiga</b></p>
+            <p class="work-in">Chapter in <cite>Global Food Value Chains</cite>, Springer Nature</p>
+          </li>
+        </ol>
+      </section>
+      <section class="year" data-year="2025">
+        <h3 class="year-name">2025</h3>
+        <ol class="works">
+          <li class="work" id="sustainable-futures" data-field="energy" data-kind="article">
+            <h4 class="work-title"><a href="https://doi.org/10.1016/j.esr.2025.101726">Sustainable futures<span class="sr">: </span><span class="sub">Aligning climate actions and socio-economic justice through the just energy transition</span></a></h4>
+            <p class="work-by"><b>Tamasiga, P.</b>, Onyeaka, H., Bakwena, M., Kayembe, B., Dzingai, V., Kgengwenyane, N., Babugura, A., &amp; Ouassou, E.</p>
+            <p class="work-in"><cite>Energy Strategy Reviews</cite></p>
+          </li>
+          <li class="work" id="energy-transition-effects-on-food-security-amids" data-field="energy" data-kind="article">
+            <h4 class="work-title"><a href="https://doi.org/10.1016/j.egycc.2025.100222">Energy transition effects on food security amidst climate change and progress toward sustainable development goals</a></h4>
+            <p class="work-by"><b>Tamasiga, P.</b>, Onyeaka, H., &amp; Ouassou, E.</p>
+            <p class="work-in"><cite>Energy and Climate Change</cite></p>
+          </li>
+          <li class="work" id="from-extraction-to-industrial-transformation" data-field="trade" data-kind="chapter">
+            <h4 class="work-title">From extraction to industrial transformation<span class="sr">: </span><span class="sub">Africa’s energy-mineral integration and international cooperation in a fragmented geoeconomic order</span></h4>
+            <p class="work-by"><b>Tamasiga</b></p>
+            <p class="work-in">Chapter 8 in <cite>Research Network Sustainable Global Supply Chains Annual Report 2025</cite></p>
+          </li>
+          <li class="work" id="artificial-intelligence-in-food-systems" data-field="food" data-kind="article">
+            <h4 class="work-title">Artificial intelligence in food systems<span class="sr">: </span><span class="sub">An innovative approach to minimizing food spoilage and food waste</span></h4>
+            <p class="work-by">Onyeaka, H., Akinsemolu, A., Miri, T., Nnaji, N. D., Duan, K., Pang, G., <b>Tamasiga, P.</b>, &amp; Chineye, U.</p>
+            <p class="work-in"><cite>Journal of Agriculture and Food Research</cite></p>
+          </li>
+        </ol>
+      </section>
+      <section class="year" data-year="2024">
+        <h3 class="year-name">2024</h3>
+        <ol class="works">
+          <li class="work" id="pricing-the-future" data-field="energy" data-kind="article">
+            <h4 class="work-title"><a href="https://doi.org/10.1080/14786451.2024.2362334">Pricing the future<span class="sr">: </span><span class="sub">Unveiling the effects of carbon pricing on socio-economic outcomes and energy poverty</span></a></h4>
+            <p class="work-by"><b>Tamasiga, P.</b>, Onyeaka, H., Bakwena, M., &amp; Ouassou, E. H.</p>
+            <p class="work-in"><cite>International Journal of Sustainable Energy</cite></p>
+          </li>
+          <li class="work" id="amplifying-climate-resilience" data-field="energy" data-kind="article">
+            <h4 class="work-title"><a href="https://doi.org/10.1080/27658511.2024.2361568">Amplifying climate resilience<span class="sr">: </span><span class="sub">The impact of social protection, social cohesion, and social capital on public support for climate change action</span></a></h4>
+            <p class="work-by"><b>Tamasiga, P.</b>, Mogomotsi, P. K., Onyeaka, H., &amp; Mogomotsi, G. E. J.</p>
+            <p class="work-in"><cite>Sustainable Environment</cite></p>
+          </li>
+          <li class="work" id="empowering-communities-beyond-wires" data-field="energy" data-kind="article">
+            <h4 class="work-title"><a href="https://doi.org/10.1016/j.egyr.2024.10.026">Empowering communities beyond wires<span class="sr">: </span><span class="sub">Renewable energy microgrids and the impacts on energy poverty and socio-economic outcomes</span></a></h4>
+            <p class="work-by"><b>Tamasiga, P.</b>, et al.</p>
+            <p class="work-in"><cite>Energy Reports</cite></p>
+          </li>
+          <li class="work" id="the-ripple-effects-of-climate-change-on-agricult" data-field="energy" data-kind="article">
+            <h4 class="work-title"><a href="https://doi.org/10.1002/fes3.567">The ripple effects of climate change on agricultural sustainability and food security in Africa</a></h4>
+            <p class="work-by">Onyeaka, H., Nwauzoma, U. M., Akinsemolu, A. A., <b>Tamasiga, P.</b>, Duan, K., Al-Sharify, Z. T., &amp; Siyanbola, K. F.</p>
+            <p class="work-in"><cite>Food and Energy Security</cite></p>
+          </li>
+          <li class="work" id="climate-smart-agriculture-as-a-possible-solution" data-field="energy" data-kind="article">
+            <h4 class="work-title"><a href="https://doi.org/10.1002/fes3.509">Climate-smart agriculture as a possible solution to mitigate climate change impact on food security in sub-Saharan Africa</a></h4>
+            <p class="work-by">Akinsemolu, A. A., Onyeaka, H. N., &amp; <b>Tamasiga, P.</b></p>
+            <p class="work-in"><cite>Food and Energy Security</cite></p>
+          </li>
+          <li class="work" id="carbon-transparency-in-global-supply-chains" data-field="trade" data-kind="article">
+            <h4 class="work-title"><a href="https://doi.org/10.1016/j.esr.2024.101405">Carbon transparency in global supply chains<span class="sr">: </span><span class="sub">The mediating role of institutional and innovative capacity</span></a></h4>
+            <p class="work-by"><b>Tamasiga, P.</b>, et al.</p>
+            <p class="work-in"><cite>Energy Strategy Reviews</cite></p>
+          </li>
+          <li class="work" id="beyond-compliance" data-field="trade" data-kind="article">
+            <h4 class="work-title"><a href="https://doi.org/10.1007/s43546-024-00714-6">Beyond compliance<span class="sr">: </span><span class="sub">Evaluating the role of environmental, social and governance disclosures in enhancing firm value and performance</span></a></h4>
+            <p class="work-by"><b>Tamasiga, P.</b>, Onyeaka, H., Bakwena, M., &amp; Ouassou, E. H.</p>
+            <p class="work-in"><cite>SN Business &amp; Economics</cite></p>
+          </li>
+          <li class="work" id="promoting-equity-and-justice" data-field="food" data-kind="article">
+            <h4 class="work-title"><a href="https://doi.org/10.1186/s40066-024-00505-0">Promoting equity and justice<span class="sr">: </span><span class="sub">Harnessing the right to food for Africa’s food security</span></a></h4>
+            <p class="work-by">Onyeaka, H., Siyanbola, K. F., Akinsemolu, A. A., <b>Tamasiga, P.</b>, et al.</p>
+            <p class="work-in"><cite>Agriculture &amp; Food Security</cite></p>
+          </li>
+          <li class="work" id="ensuring-water-purity" data-field="food" data-kind="article">
+            <h4 class="work-title"><a href="https://doi.org/10.1016/j.watbs.2024.100341">Ensuring water purity<span class="sr">: </span><span class="sub">Mitigating environmental risks and safeguarding human health</span></a></h4>
+            <p class="work-by">Ejiohuo, O., Onyeaka, H., Akinsemolu, A., Nwabor, O. F., Siyanbola, K. F., <b>Tamasiga, P.</b>, &amp; Al-Sharify, Z. T.</p>
+            <p class="work-in"><cite>Water Biology and Security</cite></p>
+          </li>
+          <li class="work" id="advancing-food-security" data-field="food" data-kind="article">
+            <h4 class="work-title"><a href="https://doi.org/10.1016/j.afres.2024.100532">Advancing food security<span class="sr">: </span><span class="sub">The role of machine learning in pathogen detection</span></a></h4>
+            <p class="work-by">Onyeaka, H., Akinsemolu, A., Miri, T., <b>Tamasiga, P.</b>, et al.</p>
+            <p class="work-in"><cite>Applied Food Research</cite></p>
+          </li>
+          <li class="work" id="understanding-food-safety-challenges-through-a-g" data-field="food" data-kind="article">
+            <h4 class="work-title">Understanding food safety challenges through a gender and social lens in low- and middle-income countries</h4>
+            <p class="work-by">Milovanova, N., Chukwugozie, D. C., David, K., <b>Tamasiga, P.</b>, et al.</p>
+            <p class="work-in"><cite>JSFA Reports</cite></p>
+          </li>
+        </ol>
+      </section>
+      <section class="year" data-year="2023">
+        <h3 class="year-name">2023</h3>
+        <ol class="works">
+          <li class="work" id="is-africa-left-behind-in-the-global-climate-fina" data-field="energy" data-kind="article">
+            <h4 class="work-title"><a href="https://doi.org/10.3390/su151713036">Is Africa left behind in the global climate finance architecture? <span class="sub">Redefining climate vulnerability and revamping the climate finance landscape, a comprehensive review</span></a></h4>
+            <p class="work-by"><b>Tamasiga, P.</b>, Molala, M., Bakwena, M., Nkoutchou, H., &amp; Onyeaka, H.</p>
+            <p class="work-in"><cite>Sustainability</cite></p>
+          </li>
+          <li class="work" id="green-industrial-policy-as-an-enabler-of-the-tra" data-field="energy" data-kind="article">
+            <h4 class="work-title"><a href="https://doi.org/10.1007/s10668-023-03952-0">Green industrial policy as an enabler of the transition to sustainability<span class="sr">: </span><span class="sub">Challenges, opportunities and policy implications for developing countries</span></a></h4>
+            <p class="work-by"><b>Tamasiga, P.</b>, Mfuni, H., Onyeaka, H., &amp; Ouassou, E. H.</p>
+            <p class="work-in"><cite>Environment, Development and Sustainability</cite></p>
+          </li>
+          <li class="work" id="the-interrelationship-between-climate-change-ine" data-field="energy" data-kind="article">
+            <h4 class="work-title"><a href="https://doi.org/10.3390/su15075628">The interrelationship between climate change, inequality, poverty and food security in Africa<span class="sr">: </span><span class="sub">A bibliometric review and content analysis approach</span></a></h4>
+            <p class="work-by"><b>Tamasiga, P.</b>, Onyeaka, H., Akinsemolu, A., &amp; Bakwena, M.</p>
+            <p class="work-in"><cite>Sustainability</cite></p>
+          </li>
+          <li class="work" id="forecasting-disruptions-in-global-food-value-cha" data-field="trade" data-kind="article">
+            <h4 class="work-title"><a href="https://doi.org/10.1016/j.jafr.2023.100819">Forecasting disruptions in global food value chains to tackle food insecurity<span class="sr">: </span><span class="sub">The role of AI and big data analytics, a bibliometric and scientometric analysis</span></a></h4>
+            <p class="work-by"><b>Tamasiga, P.</b>, Onyeaka, H., Bakwena, M., Happonen, A., &amp; Molala, M.</p>
+            <p class="work-in"><cite>Journal of Agriculture and Food Research</cite></p>
+          </li>
+          <li class="work" id="using-artificial-intelligence-to-tackle-food-was" data-field="food" data-kind="article">
+            <h4 class="work-title"><a href="https://doi.org/10.3390/su151310482">Using artificial intelligence to tackle food waste and enhance the circular economy<span class="sr">: </span><span class="sub">Maximising resource efficiency and minimising environmental impact</span></a></h4>
+            <p class="work-by">Onyeaka, H., <b>Tamasiga, P.</b>, Nwauzoma, U. M., Miri, T., Akinsemolu, A. A., et al.</p>
+            <p class="work-in"><cite>Sustainability</cite></p>
+          </li>
+          <li class="work" id="street-vended-foods-in-nigeria" data-field="food" data-kind="article">
+            <h4 class="work-title">Street vended foods in Nigeria<span class="sr">: </span><span class="sub">An analysis of the current state of affairs and the way forward</span></h4>
+            <p class="work-by">Mazi, I. M., Onyeaka, H., <b>Tamasiga, P.</b>, et al.</p>
+            <p class="work-in"><cite>Cogent Food and Agriculture</cite></p>
+          </li>
+        </ol>
+      </section>
+      <section class="year" data-year="2022">
+        <h3 class="year-name">2022</h3>
+        <ol class="works">
+          <li class="work" id="unlocking-the-green-economy-in-african-countries" data-field="energy" data-kind="article">
+            <h4 class="work-title"><a href="https://doi.org/10.3390/en15228658">Unlocking the green economy in African countries<span class="sr">: </span><span class="sub">An integrated framework of fintech as an enabler of the transition to sustainability</span></a></h4>
+            <p class="work-by"><b>Tamasiga, P.</b>, Onyeaka, H., &amp; Ouassou, E. H.</p>
+            <p class="work-in"><cite>Energies</cite></p>
+          </li>
+          <li class="work" id="food-waste-and-circular-economy" data-field="food" data-kind="article">
+            <h4 class="work-title"><a href="https://doi.org/10.3390/su14169896">Food waste and circular economy<span class="sr">: </span><span class="sub">Challenges and opportunities</span></a></h4>
+            <p class="work-by"><b>Tamasiga, P.</b>, Miri, T., Onyeaka, H., &amp; Hart, A.</p>
+            <p class="work-in"><cite>Sustainability</cite></p>
+          </li>
+          <li class="work" id="the-impact-of-socio-economic-indicators-on-covid" data-field="food" data-kind="article">
+            <h4 class="work-title"><a href="https://doi.org/10.1007/s40847-022-00184-2">The impact of socio-economic indicators on COVID-19<span class="sr">: </span><span class="sub">An empirical multivariate analysis of sub-Saharan African countries</span></a></h4>
+            <p class="work-by"><b>Tamasiga, P.</b>, Guta, A. T., Onyeaka, H., &amp; Kalane, M. S.</p>
+            <p class="work-in"><cite>Journal of Social and Economic Development</cite></p>
+          </li>
+          <li class="work" id="food-insecurity-and-outcomes-during-covid-19-pan" data-field="food" data-kind="article">
+            <h4 class="work-title"><a href="https://doi.org/10.1186/s40066-022-00394-1">Food insecurity and outcomes during COVID-19 pandemic in sub-Saharan Africa (SSA)</a></h4>
+            <p class="work-by">Onyeaka, H., <b>Tamasiga, P.</b>, Nkoutchou, H., &amp; Guta, A. T.</p>
+            <p class="work-in"><cite>Agriculture &amp; Food Security</cite></p>
+          </li>
+        </ol>
+      </section>
+      <section class="year" data-year="2019">
+        <h3 class="year-name">2019</h3>
+        <ol class="works">
+          <li class="work" id="a-dynamic-model-of-working-effort-job-separation" data-field="trade" data-kind="paper">
+            <h4 class="work-title">A dynamic model of working effort, job separations in search equilibrium<span class="sr">: </span><span class="sub">Perspective of international trade with heterogeneous firms and workers</span></h4>
+            <p class="work-by"><b>Tamasiga, P.</b>, &amp; Guta, A.</p>
+            <p class="work-in">Working paper, Bielefeld University</p>
+          </li>
+        </ol>
+      </section>
+      <section class="year" data-year="2017">
+        <h3 class="year-name">2017</h3>
+        <ol class="works">
+          <li class="work" id="quantifying-gains-from-trade-and-foreign-direct" data-field="trade" data-kind="paper">
+            <h4 class="work-title">Quantifying gains from trade and foreign direct investment with heterogeneous firms</h4>
+            <p class="work-by"><b>Tamasiga, P.</b></p>
+            <p class="work-in">Working paper, Bielefeld University</p>
+          </li>
+        </ol>
+      </section>
+      <section class="year" data-year="2016">
+        <h3 class="year-name">2016</h3>
+        <ol class="works">
+          <li class="work" id="optimal-capital-taxation-of-multinational-firms" data-field="trade" data-kind="paper">
+            <h4 class="work-title">Optimal capital taxation of multinational firms in a dynamic model of endogenous productivity growth</h4>
+            <p class="work-by"><b>Tamasiga, P.</b></p>
+            <p class="work-in">Working paper, Bielefeld University</p>
+          </li>
+        </ol>
+      </section>
+      <section class="year" data-year="2014">
+        <h3 class="year-name">2014</h3>
+        <ol class="works">
+          <li class="work" id="impact-of-exhaustible-resources-on-opening-for-i" data-field="trade" data-kind="paper">
+            <h4 class="work-title">Impact of exhaustible resources on opening for international trade<span class="sr">: </span><span class="sub">Hartwick’s rule and taste for foreign goods</span></h4>
+            <p class="work-by"><b>Tamasiga, P.</b>, &amp; Bondarev, A.</p>
+            <p class="work-in">Working paper 2014/14, University of Basel</p>
+          </li>
+        </ol>
+      </section>
+    </div>
+    <p class="none" id="none" role="status" hidden></p>
+  </div>
+</section>
+
+<!-- Policy: prints hung up to dry. data-ground is the piece of land drawn on each: west east south north. -->
+<section class="policy paper" id="policy" aria-labelledby="policy-h">
+  <div class="wrap">
+    <div class="open">
+      <h2 id="policy-h">Policy</h2>
+      <p class="lead">Written for ministries, development partners and the Megatrends Afrika network. Each print shows the ground it is about.</p>
+    </div>
+  </div>
+  <section class="rack" id="rack" tabindex="0" aria-label="Policy pieces, scroll sideways">
+    <ol class="prints" id="prints">
+      <li class="print" data-ground="21.4 34.2 -18.6 -7.8">
+        <article>
+          <h3 class="print-title"><a href="https://doi.org/10.18449/2026MTA-PB54">Zambia’s critical minerals agenda</a></h3>
+          <p class="print-from">Megatrends Afrika, Policy Brief 54, 2026<span>Tamasiga, Sokona, Mateane and Kufuna</span></p>
+        </article>
+      </li>
+      <li class="print" data-ground="-19 52 -36 38">
+        <article>
+          <h3 class="print-title"><a href="https://doi.org/10.23661/ipb20.2026">Scaling green investment for SMEs in low- and middle-income countries through guarantees and blended finance</a></h3>
+          <p class="print-from">IDOS, Policy Brief 20/2026<span>Bambe and Tamasiga</span></p>
+        </article>
+      </li>
+      <li class="print" data-ground="-18 44 -20 19">
+        <article>
+          <h3 class="print-title"><a href="https://www.megatrends-afrika.de/en/publication/mta-spotlight71-the-implementation-gap-and-energy-transition-pathways-in-africa">The implementation gap and energy transition pathways in Africa</a></h3>
+          <p class="print-from">Megatrends Afrika, Spotlight 72, 2026<span>Tamasiga and Wabukala</span></p>
+        </article>
+      </li>
+      <li class="print" data-ground="27.6 32.4 -28 -24.2">
+        <article>
+          <h3 class="print-title"><a href="https://doi.org/10.18449/2025MTA-PB39">Workforce transition in South Africa’s just energy transition</a></h3>
+          <p class="print-sub">An analysis of needs, policy gaps and socioeconomic implications</p>
+          <p class="print-from">Megatrends Afrika, Policy Brief 39, 2025<span>Tamasiga</span></p>
+        </article>
+      </li>
+      <li class="print" data-ground="15.5 33.5 -35 -21.8">
+        <article>
+          <h3 class="print-title"><a href="https://www.idos-research.de/en/others-publications/article/financing-south-africas-energy-transition-making-the-just-aspects-count-more/">Financing South Africa’s energy transition</a></h3>
+          <p class="print-sub">Making the just aspects count more</p>
+          <p class="print-from">IDDRI, 2025<span>Tamasiga, Sokona and Hege</span></p>
+        </article>
+      </li>
+      <li class="print" data-ground="15.8 26.5 -33.6 -25.8">
+        <article>
+          <h3 class="print-title"><a href="https://doi.org/10.18449/2025MTA-PB43">Building domestic capacity</a></h3>
+          <p class="print-sub">Localization strategies for South Africa’s renewable energy sector</p>
+          <p class="print-from">Megatrends Afrika, Policy Brief 43, 2025<span>Tamasiga and Mateane</span></p>
+        </article>
+      </li>
+      <li class="print" data-ground="22 33 -15 -5.5">
+        <article>
+          <h3 class="print-title"><a href="https://www.idos-research.de/en/others-publications/article/africas-critical-minerals-for-the-energy-transition-strategies-of-external-powers-and-african-agency/">Africa’s critical minerals for the energy transition</a></h3>
+          <p class="print-sub">Strategies of external powers and African agency</p>
+          <p class="print-from">Megatrends Afrika, 2025<span>Matambo and Tamasiga</span></p>
+        </article>
+      </li>
+      <li class="print" data-ground="-19 52 -36 38">
+        <article>
+          <h3 class="print-title"><a href="https://www.megatrends-afrika.de/en/publication/mta-spotlight-58-icjs-opinion-on-climate-change-and-implications-for-african-countries">From principle to obligation</a></h3>
+          <p class="print-sub">ICJ’s opinion on climate change and implications for African countries</p>
+          <p class="print-from">Megatrends Afrika, 2025<span>Tamasiga and Onyeaka</span></p>
+        </article>
+      </li>
+      <li class="print" data-ground="-19 52 -36 38">
+        <article>
+          <h3 class="print-title"><a href="https://www.idos-research.de/en/others-publications/article/debating-trump-20-and-implications-for-africa-how-the-united-states-trigger-a-global-shake-up-in-climate-finance/">Debating Trump 2.0 and implications for Africa</a></h3>
+          <p class="print-sub">How the United States could trigger a global shake-up in climate finance</p>
+          <p class="print-from">Megatrends Afrika, 2025<span>Tamasiga</span></p>
+        </article>
+      </li>
+      <li class="print" data-ground="19 30 -27.2 -17.4">
+        <article>
+          <h3 class="print-title"><a href="https://www.idos-research.de/externe-publikationen/article/agricultural-import-bans-in-botswana-evaluating-macroeconomic-trade-offs-and-sacu-revenue-implications-amid-criticism-of-bad-economics/">Agricultural import bans in Botswana</a></h3>
+          <p class="print-sub">Evaluating macroeconomic trade-offs and SACU revenue implications</p>
+          <p class="print-from">Public Policy in Africa Initiative, 2025<span>Tamasiga, Onyeaka, Wambu and Ouassou</span></p>
+        </article>
+      </li>
+      <li class="print" data-ground="-18 44 -20 19">
+        <article>
+          <h3 class="print-title"><a href="https://doi.org/10.18449/2024MTA-PB30">Challenges and opportunities for just energy transition partnerships in Africa</a></h3>
+          <p class="print-from">Megatrends Afrika, Policy Brief 30, 2024<span>Tamasiga</span></p>
+        </article>
+      </li>
+      <li class="print" data-ground="-18 44 -20 19">
+        <article>
+          <h3 class="print-title"><a href="https://www.idos-research.de/en/others-publications/article/leaving-no-one-behind-a-policy-blueprint-for-eradicating-hunger-in-sub-saharan-africa/">Leaving no one behind</a></h3>
+          <p class="print-sub">A policy blueprint for eradicating hunger in sub-Saharan Africa</p>
+          <p class="print-from">Public Policy in Africa Initiative, 2024<span>Onyeaka, Tchonkouang and Tamasiga</span></p>
+        </article>
+      </li>
+    </ol>
+  </section>
+  <div class="wrap">
+    <div class="rack-more" hidden><button class="act" type="button" id="rack-back">Back</button><button class="act" type="button" id="rack-on">Next prints</button></div>
+    <div class="rooms">
+      <div>
+        <h3>Policy engagement</h3>
+        <ul class="events">
+          <li><h4>G20 Social Summit</h4><span class="where">Johannesburg, 2025</span><p>Participant in the track on Inclusive Climate Justice, Just Transition and Energy Democracy, and contributor to negotiating the Summit Declaration.</p></li>
+          <li><h4>National Treasury</h4><span class="where">South Africa, 2026</span><p>Invited commentary on the Financial Sector Transition Plan White Paper, assessed against the Presidential Climate Commission’s Just Transition Framework.</p></li>
+          <li><h4>EADI and APRI dialogue</h4><span class="where">Virtual, 2026</span><p>Moderated “Bridging the Gap: From Net-Zero Commitments to Inclusive Green Livelihoods for Young Africans”.</p></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Selected talks</h3>
+        <ul class="events">
+          <li><h4>Third AISESA Congress</h4><span class="where">Kampala, 2026</span><p>Cluster 4 progress and the Energy Finance Observatory.</p></li>
+          <li><h4>Africa in a Multipolar World</h4><span class="where">SWP Berlin, 2025</span><p>Africa’s critical minerals for the energy transition.</p></li>
+          <li><h4>University of Cape Town</h4><span class="where">2024</span><p>Social protection, social cohesion and public support for climate action. Also given at the University of Botswana.</p></li>
+          <li><h4>Earlier talks</h4><span class="where">2014 to 2017</span><p>Trade, FDI and exhaustible resources at Göttingen, Aarhus, Kiel, Amsterdam and the Kiel Institute for the World Economy.</p></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Career: a circuit that begins and ends in Gaborone.
+     data-place is "city longitude latitude"; leave it out for posts without a fixed place.
+     data-side marks posts held beside a main one. -->
+<section class="career paper" id="career" aria-labelledby="career-h">
+  <div class="wrap">
+    <div class="open">
+      <h2 id="career-h">Career</h2>
+      <p class="lead">A circuit only works when it is closed. This one left Gaborone in 2008, went through risk management and transfer pricing at Bertelsmann, KPMG and PwC, and closed in Gaborone in 2026.</p>
+    </div>
+    <div class="circuit">
+      <figure class="loop" id="loop" aria-hidden="true"><canvas></canvas><svg></svg><figcaption>Places are where the institutions sit.</figcaption></figure>
+      <ol class="posts" id="posts">
+        <li class="post" data-from="2026-06" data-to="now" data-place="Gaborone 25.94 -24.59">
+          <p class="post-when">June 2026 to present</p>
+          <h3>Associate Professor, Critical Minerals and Energy Economics</h3>
+          <p class="post-at">Botswana University of Agriculture and Natural Resources (BUAN), Gaborone</p>
+          <ul class="post-more">
+            <li>Leading the establishment of the Critical Minerals and Energy Economics department, its curriculum and research agenda.</li>
+            <li>Teaching and supervising postgraduate research on energy economics, critical minerals and the economics of the transition.</li>
+          </ul>
+        </li>
+        <li class="post" data-from="2026-07" data-to="2029-06" data-place="Johannesburg 28.0 -26.18" data-side>
+          <p class="post-when">July 2026 to June 2029</p>
+          <h3>Senior Research Associate</h3>
+          <p class="post-at">Department of Electrical and Electronic Engineering Science, University of Johannesburg</p>
+          <ul class="post-more">
+            <li>Co-supervising doctoral research on repurposing a coal power plant for a just energy transition.</li>
+          </ul>
+        </li>
+        <li class="post" data-from="2026-10" data-to="now" data-place="Dakar -17.45 14.7" data-side>
+          <p class="post-when">October 2026 to present</p>
+          <h3>Research Fellow, Finance and Technology Cluster</h3>
+          <p class="post-at">African Institute for Sustainable Energy and Systems Analysis (AISESA), Dakar</p>
+          <ul class="post-more">
+            <li>Leading the work stream on domestic capital mobilisation and guarantees, including a Guarantee and Domestic Capital Observatory that tracks African pension and insurance capital.</li>
+            <li>Leading comparative case studies on power-sector financing gaps in Botswana and Ghana, with a replication method for other countries.</li>
+          </ul>
+        </li>
+        <li class="post" data-from="2023-11" data-to="now" data-place="Bonn 7.1 50.73">
+          <p class="post-when">November 2023 to present</p>
+          <h3>Senior Researcher, Energy Transition and Sustainable Value Chains</h3>
+          <p class="post-at">German Institute of Development and Sustainability (IDOS), Bonn</p>
+          <ul class="post-more">
+            <li>Research on South Africa’s Just Energy Transition, climate finance, green industrial policy and value chains, with country work in South Africa, Botswana, Zambia, Kenya and Uganda.</li>
+            <li>Qualitative fieldwork including 13 key-informant interviews in Nairobi on electricity pricing and 17 expert interviews in Lusaka on critical minerals.</li>
+            <li>Teaching in the IDOS postgraduate programme.</li>
+          </ul>
+        </li>
+        <li class="post" data-from="2023-10" data-to="now" data-place="Gaborone 25.91 -24.65" data-side>
+          <p class="post-when">October 2023 to present</p>
+          <h3>Non-Executive Director, Energy and Trade</h3>
+          <p class="post-at">CRETEGI, Centre of Research in Energy, Trade and Green Industrialisation, Gaborone</p>
+          <ul class="post-more">
+            <li>Strategic oversight of research and advisory work on energy, trade and green industrialisation.</li>
+          </ul>
+        </li>
+        <li class="post" data-from="2025-10" data-to="2026-03">
+          <p class="post-when">October 2025 to March 2026</p>
+          <h3>Strategic and Technical Support Contributor</h3>
+          <p class="post-at">Climate Compatible Growth (CCG), affiliate country projects</p>
+          <ul class="post-more">
+            <li>Technical coordination in Botswana, Uganda, Ghana, South Africa and Sierra Leone, and alignment of Long-Term Strategies with NDC processes.</li>
+          </ul>
+        </li>
+        <li class="post" data-from="2025-06" data-to="2025-11" data-place="Paris 2.27 48.86" data-side>
+          <p class="post-when">June to November 2025</p>
+          <h3>Just Energy Transition Expert</h3>
+          <p class="post-at">OECD, Paris</p>
+          <ul class="post-more">
+            <li>Analysis of financing and capacity barriers facing clean MSMEs in South Africa’s renewable energy and e-waste sectors, with policy inputs on de-risking and bankability.</li>
+          </ul>
+        </li>
+        <li class="post" data-from="2024-09" data-to="2025-01" data-place="Paris 2.33 48.85" data-side>
+          <p class="post-when">September 2024 to January 2025</p>
+          <h3>Just Energy Transition Expert</h3>
+          <p class="post-at">IDDRI, Paris</p>
+          <ul class="post-more">
+            <li>Co-authored the IDDRI brief on financing South Africa’s energy transition with Youba Sokona and Elisabeth Hege.</li>
+          </ul>
+        </li>
+        <li class="post" data-from="2024-08" data-to="2024-11" data-place="Hamburg 9.99 53.55" data-side>
+          <p class="post-when">August to November 2024</p>
+          <h3>Senior Data Expert, Hydrogen Auction Mechanism</h3>
+          <p class="post-at">H2Global Foundation, Hamburg</p>
+          <ul class="post-more">
+            <li>Designed the data strategy and project-tracking dashboards for the hydrogen auction mechanism.</li>
+          </ul>
+        </li>
+        <li class="post" data-from="2021-01" data-to="2023-11" data-place="Verl 8.51 51.88">
+          <p class="post-when">January 2021 to November 2023</p>
+          <h3>Manager, Risk and Portfolio Management</h3>
+          <p class="post-at">Arvato Financial Solutions (Bertelsmann), Verl</p>
+          <ul class="post-more">
+            <li>Portfolio and credit risk processes, monitoring and performance reporting in a regulated financial services setting.</li>
+          </ul>
+        </li>
+        <li class="post" data-from="2020" data-to="2020" data-place="Yaoundé 11.52 3.85">
+          <p class="post-when">2020</p>
+          <h3>Senior Policy Researcher, Energy and International Trade</h3>
+          <p class="post-at">Public Policy in Africa Initiative, Yaoundé</p>
+          <ul class="post-more">
+            <li>Policy research on trade, food systems and sustainability; taught public policy for the Initiative from 2021 to 2023.</li>
+          </ul>
+        </li>
+        <li class="post" data-from="2019" data-to="2019" data-place="Düsseldorf 6.78 51.23">
+          <p class="post-when">2019</p>
+          <h3>Senior Associate, Global Transfer Pricing</h3>
+          <p class="post-at">KPMG, Düsseldorf</p>
+        </li>
+        <li class="post" data-from="2017" data-to="2019" data-place="Frankfurt 8.68 50.11">
+          <p class="post-when">2017 to 2019</p>
+          <h3>Consultant, Tax and Legal Transfer Pricing</h3>
+          <p class="post-at">PwC, Frankfurt am Main</p>
+        </li>
+        <li class="post" data-from="2017" data-to="2017" data-place="Potsdam 13.06 52.4">
+          <p class="post-when">2017</p>
+          <h3>Postdoctoral Researcher, Climate and Energy Systems</h3>
+          <p class="post-at">Potsdam Institute for Climate Impact Research (PIK)</p>
+        </li>
+        <li class="post is-degree" data-from="2013" data-to="2017" data-place="Bielefeld 8.53 52.03">
+          <p class="post-when">2013 to 2017</p>
+          <h3>PhD in Economics, magna cum laude</h3>
+          <p class="post-at">Bielefeld University, Germany</p>
+          <ul class="post-more">
+            <li>Essays in International Trade, Multinational Firm Production and Economic Growth.</li>
+          </ul>
+        </li>
+        <li class="post" data-from="2013" data-to="2017" data-place="Bielefeld 8.53 52.03">
+          <p class="post-when">2013 to 2017</p>
+          <h3>Research and Teaching Assistant, International Trade</h3>
+          <p class="post-at">Bielefeld University</p>
+          <ul class="post-more">
+            <li>Tutorials and seminars, and research on trade, FDI and growth.</li>
+          </ul>
+        </li>
+        <li class="post" data-from="2014" data-to="2014" data-place="Gaborone 25.92 -24.66" data-side>
+          <p class="post-when">2014</p>
+          <h3>Intern, Empirical Macroeconomics</h3>
+          <p class="post-at">Botswana Institute for Development Policy Analysis (BIDPA)</p>
+        </li>
+        <li class="post is-degree" data-from="2011" data-to="2013" data-place="Paris 2.34 48.85">
+          <p class="post-when">2011 to 2013</p>
+          <h3>MSc Mathematical Economics, grade 1.9</h3>
+          <p class="post-at">Bielefeld University and Université Paris 1 Panthéon-Sorbonne</p>
+          <ul class="post-more">
+            <li>Erasmus Mundus programme in Models and Methods of Quantitative Economics. Thesis on gains from trade in new trade models.</li>
+          </ul>
+        </li>
+        <li class="post is-degree" data-from="2008" data-to="2011" data-place="Oxford -1.22 51.75">
+          <p class="post-when">2008 to 2011</p>
+          <h3>BSc (Hons) Real Estate Management, First Class Honours</h3>
+          <p class="post-at">Oxford Brookes University, United Kingdom</p>
+          <ul class="post-more">
+            <li>Dissertation on mergers and acquisitions in the UK construction sector.</li>
+          </ul>
+        </li>
+        <li class="post is-degree" data-from="2006" data-to="2008" data-place="Gaborone 25.93 -24.66">
+          <p class="post-when">2006 to 2008</p>
+          <h3>BSc Part I, Mathematics, Economics and Physics, 4.8 out of 5.0</h3>
+          <p class="post-at">University of Botswana</p>
+        </li>
+      </ol>
+    </div>
+    <div class="honours" id="education">
+      <div>
+        <h3>Awards and scholarships</h3>
+        <ul class="pairs">
+          <li><b>Funded PhD position, Chair of International Trade</b><span>Bielefeld University, 2013 to 2016</span></li>
+          <li><b>Quantitative Economics Consortium Scholarship</b><span>Paris 1 Panthéon-Sorbonne and Bielefeld, 2011 to 2013</span></li>
+          <li><b>Overall Best Student, School of Built Environment</b><span>Oxford Brookes University, 2008 to 2009</span></li>
+          <li><b>Botswana Ministry of Education Scholarship</b><span>Oxford Brookes University, 2008 to 2011</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Languages</h3>
+        <ul class="pairs">
+          <li><b>Setswana</b><span>Native</span></li>
+          <li><b>English</b><span>Full professional proficiency</span></li>
+          <li><b>German</b><span>B2 (telc, 2021)</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Teaching -->
+<section class="teaching paper" id="teaching" aria-labelledby="teaching-h">
+  <div class="wrap">
+    <div class="open">
+      <h2 id="teaching-h">Teaching</h2>
+      <p class="lead">Supervision, courses and editorial work.</p>
+    </div>
+    <div class="ledger">
+      <h3>Supervision and examination</h3>
+      <ul class="pairs">
+        <li><b>PhD co-supervisor, University of Johannesburg</b><span>Repurposing a coal power plant for a just energy transition, 2025 to present</span></li>
+        <li><b>PhD co-supervisor, Kabale University</b><span>Doctoral candidates in energy and development</span></li>
+        <li><b>External PhD examiner</b><span>University of Johannesburg, including oral defence panels</span></li>
+        <li><b>PhD proposal reviewer</b><span>University of the Witwatersrand, 2026</span></li>
+      </ul>
+      <h3>Courses</h3>
+      <ul class="pairs">
+        <li><b>IDOS Postgraduate Programme</b><span>Energy transition, 2024 to present</span></li>
+        <li><b>MSc Environmental Law, University of Vermont</b><span>2024 to present</span></li>
+        <li><b>MSc Mathematical Finance, University of Illinois Urbana-Champaign</b><span>2024</span></li>
+        <li><b>Public Policy in Africa Initiative</b><span>Public policy, 2021 to 2023</span></li>
+        <li><b>Bielefeld University</b><span>International trade and international economics, 2013 to 2017</span></li>
+      </ul>
+      <h3>Editorial service</h3>
+      <div class="editorial">
+        <p><b>Assistant Editor, Cogent Social Sciences</b> Taylor and Francis, since August 2023</p>
+        <p class="reviews">Peer reviewer for <cite>Energy Research &amp; Social Science</cite>, <cite>Energy Strategy Reviews</cite>, <cite>Journal of Environmental Management</cite>, <cite>Environmental Science and Pollution Research</cite>, <cite>Sustainable Development</cite>, <cite>Energy Conversion and Management</cite>, <cite>Review of World Economics</cite> and <cite>Journal of Social and Economic Development</cite>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact: the last house on the line -->
+<section class="contact night" id="contact" aria-labelledby="contact-h" data-cue="home">
+  <div class="wrap">
+    <div class="mail">
+      <h2 class="flip" id="contact-h">The line ends at a house.</h2>
+      <p class="lead flip">That is the point of it. For research collaboration, doctoral supervision, thesis examination, advisory work and speaking invitations, write to</p>
+      <a class="mail-to flip" href="mailto:phemelo.tamasiga@gmail.com">phemelo.tamasiga@gmail.com</a>
+      <div class="reach flip">
+        <button class="act" type="button" data-copy="phemelo.tamasiga@gmail.com" data-done="Email address copied">Copy email address</button>
+        <p class="clock" id="clock">Gaborone, Botswana and Bonn, Germany</p>
+        <ul class="profiles">
+          <li><a href="https://www.idos-research.de/en/phemelo-tamasiga">IDOS profile</a></li>
+          <li><a href="https://www.megatrends-afrika.de/en/researcher/phemelo-tamasiga">Megatrends Afrika</a></li>
+          <li><a href="https://ideas.repec.org/f/pta583.html">RePEc</a></li>
+          <!-- <li><a href="https://orcid.org/0000-0000-0000-0000">ORCID</a></li> -->
+          <!-- <li><a href="https://scholar.google.com/citations?user=XXXX">Google Scholar</a></li> -->
+          <!-- <li><a href="https://www.linkedin.com/in/XXXX">LinkedIn</a></li> -->
+        </ul>
+      </div>
+    </div>
+    <div class="house flip">
+      <svg viewBox="0 0 520 360" aria-hidden="true" class="hut">
+        <path class="hut-wire" d="M372 92Q500 100 900 -96M372 82Q500 88 900 -118"/>
+        <g class="hut-roof"></g><g class="hut-wall"></g>
+        <path class="hut-line" d="M250 190L372 92L494 190M272 173V330H472V173M372 92V82M330 330V236H374V330"/>
+        <rect id="window" class="hut-window" x="402" y="236" width="44" height="42"/><path class="hut-line" d="M402 236H446V278H402ZM424 236V278M402 257H446"/>
+        <path class="hut-line" d="M0 330H520"/>
+      </svg>
+      <button class="lamp" id="lamp" type="button"><i aria-hidden="true"></i><span>Switch on the light</span></button>
+    </div>
+    <div class="meter flip" id="meter" hidden>
+      <h3>While you were here</h3>
+      <p>Electricity per person, in the <span id="meter-time">minute</span> since you opened this page.</p>
+      <dl>
+        <div data-year="6188"><dt>Germany</dt><dd></dd></div>
+        <div data-year="1852"><dt>Botswana</dt><dd></dd></div>
+        <div data-year="159"><dt>DR Congo</dt><dd></dd></div>
+      </dl>
+    </div>
+    <div class="hosts flip">
+      <h3>For event organisers</h3>
+      <p id="bio">Phemelo Tamasiga is an energy economist working on just energy transitions, climate finance and critical minerals in Africa. Tamasiga is Associate Professor of Critical Minerals and Energy Economics at the Botswana University of Agriculture and Natural Resources (BUAN) and Senior Researcher at the German Institute of Development and Sustainability (IDOS) in Bonn, with fellowships at the African Institute for Sustainable Energy and Systems Analysis (AISESA) in Dakar and the University of Johannesburg, and holds a PhD in Economics from Bielefeld University.</p>
+      <div class="acts">
+        <button class="act" type="button" data-copy-from="bio" data-done="Biography copied">Copy biography</button>
+        <a class="act" href="assets/portrait.jpg" download="Phemelo-Tamasiga.jpg">Download portrait</a>
+        <button class="act" type="button" id="print-cv" hidden>Print this page as a CV</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>© <span id="year">2026</span> Phemelo Tamasiga</p>
+    <p>Set in Literata and Schibsted Grotesk. No cookies, no tracking.</p>
+    <p>Version 2. <a href="../">All versions</a></p>
+    <a href="#top">Back to top</a>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
