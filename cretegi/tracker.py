@@ -80,7 +80,7 @@ def create(target):
     body(ws, CLIPS, ROWS)
     ws.freeze_panes = f"C{HEAD + 1}"
     for r in range(HEAD + 1, HEAD + ROWS + 1):
-        ws.cell(r, COL["Final duration"]).alignment = Alignment(horizontal="right", vertical="top")
+        ws.cell(r, COL["Final duration"]).alignment = Alignment(horizontal="center", vertical="top")
         ws.cell(r, COL["Published on"]).number_format = "yyyy-mm-dd"
     choices(ws, COL["Clip category"], [HIGHLIGHT, QA])
     choices(ws, COL["Subtitle status"], SUBTITLE)
