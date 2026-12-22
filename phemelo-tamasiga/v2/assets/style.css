@@ -584,7 +584,8 @@ input[type="range"]:focus-visible { outline-offset: 0; }
 .still .cue:has(+ .sheet), html:not(.js) .cue:has(+ .sheet) { padding-bottom: calc(clamp(74px, 10vw, 150px) + 50px); }
 .still .is-gap, html:not(.js) .is-gap, .still .is-dusk, html:not(.js) .is-dusk { min-height: 60px; }
 .still .say, html:not(.js) .say { background: none; padding: 0; max-width: 38rem; color: var(--on-ink); }
-.still .chooser, html:not(.js) .chooser, html:not(.js) .told, .still .hud, .still .pins, html:not(.js) .hud, html:not(.js) .pins, html:not(.js) button.act, html:not(.js) .lamp, html:not(.js) .play canvas, html:not(.js) .presets, html:not(.js) .tick, html:not(.js) input[type="range"] { display: none; }
+/* .on-map marks sentences that only make sense beside the picture */
+.still .on-map, html:not(.js) .on-map, .still .chooser, html:not(.js) .chooser, .still .told, html:not(.js) .told, .still .hud, .still .pins, html:not(.js) .hud, html:not(.js) .pins, html:not(.js) button.act, html:not(.js) .lamp, html:not(.js) .play canvas, html:not(.js) .presets, html:not(.js) .tick, html:not(.js) input[type="range"] { display: none; }
 html:not(.js) .bar { position: absolute; }
 .still .bar, html:not(.js) .bar { background: var(--paper) !important; color: var(--ink) !important; }
 
