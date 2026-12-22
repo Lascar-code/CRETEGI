@@ -18,7 +18,8 @@ On the laptop:
 
 Then tell Claude, on the iPad:
 
-> The laptop is connected. Set up the CRETEGI podcast system in that folder and tell me what you need to install.
+> The laptop is connected. Set up the CRETEGI podcast system from github.com/Lascar-code/CRETEGI in that folder, and tell
+> me what you need to install.
 
 Claude checks the laptop, asks once before installing anything, and does the rest. Everything it adds is free. Allow about
 10 GB of space, plus room for the recordings.

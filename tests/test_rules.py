@@ -137,7 +137,13 @@ def test_the_tracker_keeps_progress_and_your_columns(tmp_path, monkeypatch):
     tracker.put(ep, [row], "Clip list sent")
     assert cell("Quality control status") == "Not checked" and cell("Publication status") == "Not ready"
     tracker.put(ep, [{"Clip ID": "EP01_H01", "Quality control status": "Passed", "Publication status": "Ready for review"}])
+    tracker.mark("EP01_H01", "Approved")
+    tracker.put(ep, [{"Clip ID": "EP01_H01", "Publication status": "Ready for review"}])
+    assert cell("Publication status") == "Approved"
+    tracker.put(ep, [{"Clip ID": "EP01_H01", "Publication status": "Not ready"}], recut=True)
+    assert cell("Publication status") == "Not ready"
     tracker.mark("EP01_H01", "Published", link="https://example.com")
+    tracker.put(ep, [{"Clip ID": "EP01_H01", "Publication status": "Not ready"}], recut=True)
     tracker.put(ep, [dict(row, Topic="Energy")], "Clip list sent")
     assert (cell("Topic"), cell("Quality control status"), cell("Publication status")) == ("Energy", "Passed", "Published")
 

@@ -139,7 +139,7 @@ Descript, Riverside, CapCut or Adobe for this.
 
 ## What was tested
 
-Everything ran on a four-core Linux machine without a graphics card, on the same FFmpeg version your laptop will use. The
+Everything ran on a four-core Linux machine without a graphics card, on the same FFmpeg release your laptop will use. The
 main test was a made-up 3.6-minute interview with computer voices and a known script, so results could be compared with the
 truth.
 
@@ -156,8 +156,8 @@ truth.
 | HDR, varying frame rate, interlaced, 4:3, upright phone, one voice per channel | Recognised and cut correctly; sound within 1 ms, picture on the right frame |
 | An hour-long recording | All 10,268 words with the right person; a 3-minute answer cut from 58 minutes in passed every check |
 
-**Speed there.** Transcription took about two-thirds of the recording's length, so roughly 40 minutes for an hour. Cutting
-took about 15 seconds a clip and checking 25. A recent laptop should be similar or faster.
+**Speed there.** Transcription took about 70% of the recording's length, so roughly 45 minutes for an hour. Cutting took about
+12 seconds a clip and checking 26. Expect a recent laptop to be in the same range.
 
 **Not tested yet:** your own recording; how well it recognises real speech with your accents, names and terms; Mac and
 Windows; and how LinkedIn's own compression treats the clips. The first episode will show these, and nothing is cut until you

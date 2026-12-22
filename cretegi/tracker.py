@@ -157,8 +157,9 @@ def row_for(ws, column, key):
     raise Stop("The tracker is full. Ask Claude to add more rows.")
 
 
-def put(ep, clips, stage=None):
+def put(ep, clips, stage=None, recut=False):
     """Write the system's columns for these clips. `clips` is a list of {column name: value}."""
+    open_states = [None, "Not ready", "Ready for review"] + ["Approved", "Scheduled"] * recut  # A new cut needs a new look
     wb = open_book()
     ws, es = wb["Clips"], wb["Episodes"]
     for clip in clips:
@@ -169,7 +170,7 @@ def put(ep, clips, stage=None):
         for name, value in clip.items():
             mine = dict((n, w) for n, _, w in CLIPS)[name] == "you"
             now = ws.cell(r, COL[name]).value
-            if mine and not new and not (name == "Publication status" and now in (None, "Not ready", "Ready for review")):
+            if mine and not new and not (name == "Publication status" and now in open_states):
                 continue  # Anything the user has typed or decided stays
             ws.cell(r, COL[name]).value = value
     r, _ = row_for(es, 1, ep.id)

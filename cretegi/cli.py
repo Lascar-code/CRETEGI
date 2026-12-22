@@ -145,7 +145,7 @@ def cut(a):
             extra += [f"quieter voice lifted by {facts['lifted_db']} dB"] * bool(facts["lifted_db"])
             print(f"{clip['id']} cut: {clip['total']:.1f} s, {facts['subtitles']} subtitles, {', '.join(extra)}", flush=True)
     tracker.put(ep, [{"Clip ID": f"{ep.id}_{c['id']}", "Subtitle status": "Draft", "Quality control status": "Not checked",
-                      "Publication status": "Not ready"} for c in clips], "In production")
+                      "Publication status": "Not ready"} for c in clips], "In production", recut=True)
     print("Next: cretegi verify", ep.id)
 
 
