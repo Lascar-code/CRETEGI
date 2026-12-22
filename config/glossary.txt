@@ -1,0 +1,19 @@
+# Names and terms the speech recognition should expect, one per line. Keep it under about 60 terms.
+# Guest and host names go in the episode's own list (cretegi new ... --terms), not in this shared file.
+CRETEGI
+green industrialization
+Carbon Border Adjustment Mechanism
+CBAM
+AfCFTA
+Paris Agreement
+nationally determined contributions
+just energy transition
+critical minerals
+green hydrogen
+value addition
+beneficiation
+carbon leakage
+industrial policy
+local content
+stranded assets
+climate finance
