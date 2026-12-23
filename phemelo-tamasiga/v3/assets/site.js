@@ -562,6 +562,7 @@
     $$('.side button').forEach(function (u) {
       var s = u.dataset.side, k = u.dataset.key, mine = s === 'F' ? a : b, n = list.filter(function (x) { return x[s] === k; }).length, end = !!any && mine !== k && n > 0 && (s === 'F' || s === side), num = $('span', u).firstChild;
       u.setAttribute('aria-pressed', String(mine === k && (s === 'F' || s === side))); u.classList.toggle('is-end', end); num.data = end || (mine === k && (s === 'F' || s === side)) ? n : items.filter(function (x) { return x[s] === k; }).length;
+      num.nextSibling.textContent = +num.data === 1 ? ' piece' : ' pieces'; // read out by screen readers
     });
     $$('.flat path').forEach(function (e) { e.classList.toggle('is-off', !!((a && e.dataset.a !== a) || (b && e.dataset.b !== b))); });
     if (!any) rest();

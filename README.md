@@ -9,9 +9,9 @@ This branch holds websites. It is separate from the podcast production system, w
 | [`phemelo-tamasiga/v2`](phemelo-tamasiga/v2) | Version 2, the line. [What it is and how to edit it](phemelo-tamasiga/v2/README.md) |
 | [`phemelo-tamasiga/v1`](phemelo-tamasiga/v1) | Version 1, the engraving. [What it is and how to edit it](phemelo-tamasiga/v1/README.md) |
 
-## Put it online
+## Online
 
-On github.com, open this repository and go to Settings, then Pages. Under "Build and deployment" choose "Deploy from a branch", pick the branch `website` and the folder `/ (root)`, and save. A minute or two later the versions are here:
+GitHub Pages serves this branch (Settings, Pages: branch `website`, folder `/ (root)`). Whatever is pushed here is public about a minute later.
 
 - Choose a version: https://lascar-code.github.io/CRETEGI/phemelo-tamasiga/
 - Version 3: https://lascar-code.github.io/CRETEGI/phemelo-tamasiga/v3/

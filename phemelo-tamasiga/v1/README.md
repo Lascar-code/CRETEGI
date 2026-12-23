@@ -2,7 +2,7 @@
 
 Personal academic website. Plain HTML, CSS and JavaScript: no framework, no build step, nothing to install. GitHub Pages serves the files exactly as they are.
 
-Its address once GitHub Pages is switched on: https://lascar-code.github.io/CRETEGI/phemelo-tamasiga/v1/
+Live at https://lascar-code.github.io/CRETEGI/phemelo-tamasiga/v1/
 
 ## Files
 
