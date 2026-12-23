@@ -55,7 +55,7 @@ Leave out `data-i`. The small ball before the title is `tip c` (copper), `tip v`
 
 **Change the colours.** They are at the top of `assets/style.css`. The copper itself is in `assets/cable.js`.
 
-**Change the address.** Replace `https://lascar-code.github.io/CRETEGI/phemelo-tamasiga/v3/` in the head of `index.html`.
+**Change the address.** Replace `https://phemelotamasiga.pages.dev/` in the head of `index.html`.
 
 ## Good to know
 
