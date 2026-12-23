@@ -29,6 +29,15 @@ They illustrate arguments. They are not results of his papers.
 
 Assumptions, not data: the $6,000 cost of a tonne of copper, 2% yearly upkeep of a solar park, the strength of the five links, and the whole day in "Who keeps the lights on?".
 
+## How the cables look and bend
+
+| In the picture | From |
+|---|---|
+| Strands turn once in twelve diameters | Standards ask for 8 to 16: [ASTM B173](https://cdn.standards.iteh.ai/samples/73574/8cead630e49f4d858f1aba78e85f0478/ASTM-B173-10.pdf), 6.3 |
+| No bend tighter than five diameters | Installers allow four and more: [IEWC, cable installation guidelines](https://www.iewc.com/resources/technical-guide/cable-installation-guidelines) |
+| The wire as a slender elastic beam, solved implicitly | The usual way to move rods in real time, for example [Till and Rucker, Elastic Rod Dynamics](https://par.nsf.gov/servlets/purl/10060049) |
+| A shadow interrupts the lower cable where two cross | A known help for the eye: [Eppstein and others, Edges and Switches, Tunnels and Bridges](https://arxiv.org/abs/0705.0413) |
+
 ## Pictures and type
 
 | What | Source and licence |

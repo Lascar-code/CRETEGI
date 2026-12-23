@@ -64,4 +64,22 @@ Leave out `data-i`. The small ball before the title is `tip c` (copper), `tip v`
 - The back button returns to where the reader was, and closes an open front page.
 - The email address is not written anywhere on the page. The button puts it together when it is pressed.
 - No cookies, no tracking, no requests to other servers.
-- There is room for 128 strands.
+- It has been tried with 150 pieces. More strands make thinner wires, not a crowded picture.
+
+## The switchboard
+
+Pieces that make the same connection run as one cable from the contact of their main subject to the contact of what they connect with. The number in a contact is the number of its strands. Choosing a contact brings its cables forward, sends light through them to the contacts at the other end and shows there how many arrive. Choosing one of those narrows it to a single connection. A second choice, Escape or a touch beside the cables lets go.
+
+How the cables look and move follows real copper (see `SOURCES.md`). In `assets/site.js`, part 3:
+
+- `course` is the shape of a wire at rest. It leaves both contacts straight and bends no tighter than five times the thickness of its cable.
+- `beam` and `step` are the movement: a slender elastic beam, solved so that it stays calm whether a screen shows 30 or 120 pictures a second. The numbers `2.05` to `3` are how often it swings in a second, `5.5` is how fast it comes to rest.
+- `takeHold` and `pull` are the hand. A mouse pulls at once. A finger rests for a quarter of a second first, so that a swipe still scrolls the page.
+
+## On phones and tablets
+
+- The picture of the cable lies in the page and travels with it, reaches under the browser's own bars, and does not change when the address bar comes and goes.
+- It is drawn with every point of the screen, up to three for each point of the layout. A slow device draws less finely while things move and at full sharpness as soon as they rest.
+- Safari shows only 30 pictures a second in low power mode and inside frames. That counts as normal speed.
+- When a phone takes the graphics away while another app is open, still pictures stand in until they are back.
+- The colour behind the page follows the section, because phones show it under their own bars.
