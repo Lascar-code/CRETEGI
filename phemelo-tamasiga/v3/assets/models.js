@@ -176,6 +176,7 @@
     const show = () => {
       const r = rate.value / 100, d = cost(SOLAR.botswana, r), diff = d.all / munich.all - 1;
       $("#p-rate-out").textContent = (+rate.value).toFixed(1) + "%";
+      $$("[data-rate]", box).forEach((b) => b.setAttribute("aria-pressed", String(+b.dataset.rate === +rate.value)));
       place("munich", munich);
       place("botswana", d);
       $("#p-say").textContent = Math.abs(diff) < .005

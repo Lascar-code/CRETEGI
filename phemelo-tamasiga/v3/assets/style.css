@@ -8,16 +8,17 @@
   --copper: #bf7042; --copper-deep: #97502a; --copper-light: #f2b98f; --paper: #f5dfd0;
   --verd: #4f9a88; --verd-deep: #123f37; --verd-pale: #bfddd2; --varnish: #7a231c;
   --bg: var(--salt); --ink: var(--graphite); --ink-2: var(--graphite-2); --acc: var(--copper-deep); --rule: rgb(27 32 40 / .2); --quiet: var(--stone);
-  --cover: rgb(243 244 242 / .996); --stage: var(--stone);
+  --cover: rgb(243 244 242 / .996); --stage: var(--stone); --acc-stage: #8a4522; /* a little darker, because the stone is */
   --m: clamp(20px, 3.4vw, 64px); --gap: clamp(72px, 10vw, 168px);
   --serif: "Roboto Serif Wide", "Roboto Serif", Georgia, serif; --sans: "Commissioner Cut", "Commissioner", "Segoe UI", system-ui, sans-serif;
   color-scheme: light dark;
 }
 @media (prefers-color-scheme: dark) {
-  :root { --bg: #11151f; --ink: #e9eae6; --ink-2: #aeb5c0; --acc: var(--copper-light); --rule: rgb(233 234 230 / .2); --quiet: #1b2130; --cover: rgb(17 21 31 / .996); --stage: #161b27 }
+  :root { --bg: #11151f; --ink: #e9eae6; --ink-2: #aeb5c0; --acc: var(--copper-light); --rule: rgb(233 234 230 / .2); --quiet: #1b2130; --cover: rgb(17 21 31 / .996); --stage: #161b27; --acc-stage: var(--copper-light) }
 }
 
 * { box-sizing: border-box }
+::placeholder { color: var(--ink-2); opacity: 1 }
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: 84px }
 body { margin: 0; background: var(--night); /* also what shows when a phone pulls the page past its end */ color: var(--ink); font: 400 1.125rem/1.55 var(--sans); font-kerning: normal; overflow-x: clip }
 h1, h2, h3, h4, p, ul, ol, dl, dd, figure { margin: 0 }
@@ -302,7 +303,7 @@ input[type="range"]::-moz-range-thumb { width: 26px; height: 26px; border-radius
 .more { padding-top: 6px }
 
 /* ---------- career ---------- */
-.career { position: relative; padding: var(--gap) var(--m); background: var(--stage); --bg: var(--stage) }
+.career { position: relative; padding: var(--gap) var(--m); background: var(--stage); --bg: var(--stage); --acc: var(--acc-stage) }
 .gl .career { background: none } .gl .car-top, .gl .chap-h, .gl .year-in, .gl .year-n:not(:empty) { background: var(--stage) }
 .car-top { position: absolute; left: var(--m); top: var(--gap); width: 34% }
 .car-top .lead { margin-top: 18px }

@@ -52,7 +52,7 @@
 
   var S = cab ? cab.S : 0, shape = {}, rings = cab ? Poses.rings(N) : [], half = cab ? Poses.rings(Math.ceil(N / 2)) : [];
   var lift = new Float32Array(N), dim = new Float32Array(N), wantLift = new Float32Array(N), wantDim = new Float32Array(N);
-  var hover = -1, chosen = null, pointer = { x: 0, y: 0, on: 0, want: 0, gx: 0, gy: 0 }, scene = '', opened = calm.matches ? 1 : 0, closed = 0, pulse = -1, plug = 1, lamp = 0, ratio = 1, most = 2, lastScroll = -1, raf = 0, then = 0, slow = 0, frames = 0;
+  var hover = -1, chosen = null, pointer = { x: 0, y: 0, on: 0, want: 0, gx: 0, gy: 0 }, scene = '', opened = calm.matches ? 1 : 0, closed = 0, pulse = -1, plug = 1, lamp = 0, ratio = 1, most = 2, tired = false, crawl = 0, lastScroll = -1, raf = 0, then = 0, slow = 0, frames = 0;
   var place = {};                                  // page positions of what the strands are tied to
 
   function blank() { return { p: new Float32Array(N * S * 4), a: new Float32Array(N * S * 4) }; }
@@ -281,12 +281,17 @@
     if (busy2()) busy = true;
     compose(now);
     root.style.setProperty('--lamp', (lamp * ease(opened * 1.6)).toFixed(3));
-    var idle = !calm.matches && (scene === 'contact' || (scene === 'work' && scrollY < H * .95)), tt = calm.matches ? 0 : now * .00022;
+    var idle = !tired && !calm.matches && (scene === 'contact' || (scene === 'work' && scrollY < H * .95)), tt = calm.matches ? 0 : now * .00022;
     var dk = dark.matches, light = scene === 'career' && !dk ? 1 : 0;
     cab.draw({ light: light, pulse: pulse, fade: 1, split: scene === 'contact' ? 1 : 0,
       key: [-.35 + .22 * Math.sin(tt * 1.7) + pointer.gx * .5, .80, .49 + .12 * Math.cos(tt) - pointer.gy * .3],
       ground: light ? [.72, .73, .71] : [.010, .019, .078] });
-    if (idle || busy) { frames++; if (gapT > 30 && gapT < 200) slow++; if (frames > 45) { if (slow > 28 && ratio > 1) { most = ratio = Math.max(1, ratio - .35); cab.size(W, H, ratio); } frames = slow = 0; } }
+    // a slow machine draws less finely; a very slow one stops the gentle movement and only follows the reader
+    if (idle || busy) {
+      frames++; if (gapT > 30 && gapT < 200) slow++; crawl = gapT > 120 && gapT < 1500 ? crawl + 1 : 0;
+      if (crawl > 5) { tired = true; most = 1; } else if (frames > 45) { if (slow > 28) { if (ratio > 1) most = Math.max(1, ratio - .35); else tired = true; } frames = slow = 0; }
+      if (ratio > most) { ratio = most; cab.size(W, H, ratio); busy = true; }
+    }
     if (idle || busy) need();
     else lastScroll = scrollY;
   }
@@ -517,5 +522,5 @@
   // a link that points into the page
   var h0 = location.hash; if (/^#for-/.test(h0)) front(h0.slice(5), null, true); else if (/^#w-/.test(h0)) setTimeout(function () { go(h0.slice(3), true); }, 60);
   root.classList.add('ready');
-  window.__cable = { get cab() { return cab; }, get scene() { return scene; }, still: function (o) { opened = 1; if (o && o.closed != null) { closed = o.closed; gap(shape.E, closed); } tick(performance.now()); } };
+  window.__cable = { get cab() { return cab; }, get scene() { return scene; }, still: function (o) { if (o && o.ratio) { most = ratio = o.ratio; cab.size(W, H, ratio); } opened = 1; if (o && o.closed != null) { closed = o.closed; gap(shape.E, closed); } tick(performance.now()); } };
 })();
