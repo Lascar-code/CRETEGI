@@ -17,6 +17,7 @@ assets/
   still-*.webp           pictures of the cable, for browsers without WebGL 2
   touch-icon.png         icon on a phone's home screen
   fonts/                 Roboto Serif and Commissioner, self-hosted (SIL Open Font License)
+404.html                 page for broken addresses, for when this folder is a site of its own
 favicon.svg              the mark: seven wires of a cable
 share.jpg                preview image when the link is shared
 SOURCES.md               where the figures, the map and the coding of the pieces come from
