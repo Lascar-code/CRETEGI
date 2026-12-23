@@ -97,7 +97,7 @@ main, .foot { position: relative; z-index: 1 }
 .open::after { content: ""; position: absolute; inset: auto 0 0; height: 34svh; background: linear-gradient(transparent, rgb(10 18 51 / .72) 58%, rgb(10 18 51 / .5) 82%, transparent); pointer-events: none }
 .no-js .open::after, .no-gl .open::after { background: linear-gradient(transparent, rgb(10 18 51 / .9) 76%, #0a1233) }
 .open h1 { position: absolute; z-index: 2; left: calc(var(--m) - .04em); right: 0; bottom: 3.4svh; font: 640 min(9.2vw, 23svh)/1 var(--serif); letter-spacing: -.052em; white-space: nowrap }
-.intro { position: absolute; z-index: 2; left: var(--m); top: 25svh; width: min(28vw, 440px) }
+.intro { position: absolute; z-index: 2; left: var(--m); top: clamp(82px, calc(62svh - 336px), 25svh); /* in low windows it moves up, so that it ends above the cable */ width: min(28vw, 440px) }
 .say { font-size: clamp(1.5rem, 2vw, 2.05rem); line-height: 1.24; font-weight: 550; letter-spacing: -.01em }
 .role { margin-top: 16px; color: var(--ink-2) }
 .acts { margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px }
@@ -519,9 +519,11 @@ input[type="range"]::-moz-range-thumb { width: 26px; height: 26px; border-radius
 @media (max-width: 420px) {
   .board { grid-template-columns: 6.6rem minmax(0, 1fr) 6.7rem }
 }
-@media (max-height: 620px) and (min-width: 761px) {
-  .open { min-height: 560px } .him { min-height: 500px } .intro { top: 88px } .open h1 { bottom: 14px }
+@media (max-height: 640px) and (min-width: 761px) {
+  .open { min-height: max(540px, 100svh) } .him { height: min(88svh, 60vw); min-height: 470px } .open h1 { bottom: 14px }
+  .say { font-size: 1.4rem } .role { margin-top: 10px; line-height: 1.4 } .acts { margin-top: 16px }
 }
+@media (max-height: 640px) and (min-width: 761px) and (max-width: 1000px) { .acts .lnk { display: none } /* no room above the cable; the menu leads there too */ }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important } html { scroll-behavior: auto } }
 @media (forced-colors: active) { .btn, .plug button::before, .side button::before { forced-color-adjust: none } }
 
