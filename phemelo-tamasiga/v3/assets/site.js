@@ -159,6 +159,9 @@
     return fast;
   }
 
+  /* how much light the neighbours take from a strand. One on its own keeps all of it, up to the contact */
+  function crowd(n) { return [0, 0, .5, .65][n] || (n > 3 ? .8 : 0); }
+
   /* who sits where: contacts, cables, and the place of every strand in both */
   function board(q, of, move) {
     var L = $('.side.left'), R = $$('.side.right').filter(function (x) { return x.dataset.of === of; })[0], inside = small ? 7 : 15, X1 = page(L).r - inside, X2 = page(R).l + inside, at = { a: {}, b: {} }, room = 1e9, pairs = {}, i;
@@ -179,7 +182,8 @@
     cables.forEach(function (c, n) {
       c.l.forEach(function (x, m) {
         i = x.i; var w = wires[i] || (wires[i] = { i: i, P: new Float64Array(K * 2), V: new Float64Array(K * 2), G: new Float64Array(K * 2), sag: 0, ca: 0, cb: 0, m: 1 }), h = hash(n + 11), sl = seatOf[i];
-        var now = { x1: X1, x2: X2, y1: c.y1, y2: c.y2, D: c.D, rad: d / 2, R: c.pack[m].R * d, th: c.pack[m].th, turn: c.turn, len: c.len, a0: sl.a[0], a1: sl.a[1], b0: sl.b[0], b1: sl.b[1], slack: small ? 2 + 3 * h : 5 + 9 * h, z: (small ? 6 : 14) * (h - .3), lone: c.pack.length === 1 ? 0 : .8 };
+        var now = { x1: X1, x2: X2, y1: c.y1, y2: c.y2, D: c.D, rad: d / 2, R: c.pack[m].R * d, th: c.pack[m].th, turn: c.turn, len: c.len, a0: sl.a[0], a1: sl.a[1], b0: sl.b[0], b1: sl.b[1], slack: small ? 2 + 3 * h : 5 + 9 * h, z: (small ? 6 : 14) * (h - .3),
+          tight: crowd(c.l.length), ta: crowd(at.a[c.a].all.length), tb: crowd(at.b[c.b].all.length) };
         w.old = move && w.to ? w.now : null; w.to = now; w.now = w.old || now; w.cable = c; w.layer = c.layer; w.beam = beams[Math.min(4, (h * 3 | 0) + (c.pack.length > 3 ? 2 : c.pack.length > 1 ? 1 : 0))]; w.fall = small ? 5 : 20 + 12 * h;
         if (w.old) { w.m = 0; w.t = 0; w.wait = .02 + .26 * hash(i + 31) * (chosen && !chosen[i] ? 1 : .6); w.T = .62 + .0005 * Math.abs(now.y2 - w.old.y2) + .14 * hash(i + 5); }
         else { w.m = 1; w.sag = now.slack; w.ca = w.cb = 0; course(X1, c.y1, X2, c.y2, c.D, w.sag, w.G); w.P.set(w.G); w.V.fill(0); wind(q, w); q !== live && copyWire(live, q, i); }
@@ -193,11 +197,12 @@
   /* lays the strand of one wire around the middle of its cable. At both ends it takes its seat in the contact. Sample 0 is on the right */
   function wind(q, w) {
     var L = w.now, i = w.i, j, X = spline.through(w.P, 0, cx), Y = spline.through(w.P, 1, cy), r = L.rad, near = lift[i] * 22 + L.z, e0 = small ? 8 : 16, e1 = Math.min(small ? 74 : 150, L.len * .3);
-    var c = Math.cos(L.th), s = Math.sin(L.th), dc = Math.cos(L.turn / (S - 1)), ds = Math.sin(L.turn / (S - 1)), cE = Math.cos(L.th + L.turn), sE = Math.sin(L.th + L.turn), a0 = mix(L.a0, L.R * c, w.ca), a1 = mix(L.a1, L.R * s, w.ca), b0 = mix(L.b0, L.R * cE, w.cb), b1 = mix(L.b1, L.R * sE, w.cb);
+    var c = Math.cos(L.th), s = Math.sin(L.th), dc = Math.cos(L.turn / (S - 1)), ds = Math.sin(L.turn / (S - 1)), cE = Math.cos(L.th + L.turn), sE = Math.sin(L.th + L.turn), a0 = mix(L.a0, L.R * c, w.ca), a1 = mix(L.a1, L.R * s, w.ca), b0 = mix(L.b0, L.R * cE, w.cb), b1 = mix(L.b1, L.R * sE, w.cb), ta = mix(L.ta, L.tight, w.ca), tb = mix(L.tb, L.tight, w.cb);
+    var za = mix(Math.abs(L.a1) + r * .35, L.R * s, w.ca), zb = mix(Math.abs(L.b1) + r * .35, L.R * sE, w.cb); // for the light: in a contact it is the upper cable that is seen, wherever its strands sit
     for (j = 0; j < S; j++) {
       var t = fine[j], n = t[0], x = X[n] * t[1] + X[n + 1] * t[2] + X[n + 2] * t[3] + X[n + 3] * t[4], y = Y[n] * t[1] + Y[n + 1] * t[2] + Y[n + 2] * t[3] + Y[n + 3] * t[4], tx = X[n] * t[5] + X[n + 1] * t[6] + X[n + 2] * t[7] + X[n + 3] * t[8], ty = Y[n] * t[5] + Y[n + 1] * t[6] + Y[n + 2] * t[7] + Y[n + 3] * t[8], m = Math.sqrt(tx * tx + ty * ty) || 1;
-      tx /= m; ty /= m; var u = j / (S - 1), at = u * L.len, wa = 1 - smooth((at - e0) / (e1 - e0)), wb = 1 - smooth((L.len - at - e0) / (e1 - e0)), k = 1 - wa - wb, on = L.R * c * k + a0 * wa + b0 * wb, oz = L.R * s * k + a1 * wa + b1 * wb, mo = Math.sqrt(on * on + oz * oz) || 1, o = (i * S + S - 1 - j) * 4;
-      q.p[o] = x - ty * on; q.p[o + 1] = y + tx * on; q.p[o + 2] = oz + near * 4 * u * (1 - u); q.p[o + 3] = r; q.a[o] = -ty * on / mo; q.a[o + 1] = -tx * on / mo; q.a[o + 2] = oz / mo; q.a[o + 3] = mix(.8, L.lone, k);
+      tx /= m; ty /= m; var u = j / (S - 1), at = u * L.len, wa = 1 - smooth((at - e0) / (e1 - e0)), wb = 1 - smooth((L.len - at - e0) / (e1 - e0)), k = 1 - wa - wb, on = L.R * c * k + a0 * wa + b0 * wb, oz = L.R * s * k + a1 * wa + b1 * wb, lz = L.R * s * k + za * wa + zb * wb, mo = Math.sqrt(on * on + lz * lz) || 1, o = (i * S + S - 1 - j) * 4;
+      q.p[o] = x - ty * on; q.p[o + 1] = y + tx * on; q.p[o + 2] = oz + near * 4 * u * (1 - u); q.p[o + 3] = r; q.a[o] = -ty * on / mo; q.a[o + 1] = -tx * on / mo; q.a[o + 2] = lz / mo; q.a[o + 3] = ta * wa + tb * wb + L.tight * k;
       m = c * dc - s * ds; s = s * dc + c * ds; c = m;
     }
   }
