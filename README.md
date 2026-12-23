@@ -11,12 +11,13 @@ This branch holds websites. It is separate from the podcast production system, w
 
 ## Online
 
-GitHub Pages serves this branch (Settings, Pages: branch `website`, folder `/ (root)`). Whatever is pushed here is public about a minute later.
+**Version 3** is at https://phemelotamasiga.pages.dev/. That address shows version 3 only. It is the Cloudflare Pages project `phemelotamasiga`, which holds a copy of the folder `phemelo-tamasiga/v3`. The copy is uploaded, so a change here does not reach it by itself: in the Cloudflare dashboard open Workers & Pages, `phemelotamasiga`, Create deployment, and drop the folder `v3` there (without its two `.md` files).
 
-- Version 3: https://lascar-code.github.io/CRETEGI/phemelo-tamasiga/v3/
-- Shorter addresses that open version 3: https://lascar-code.github.io/CRETEGI/ and https://lascar-code.github.io/CRETEGI/phemelo-tamasiga/
+**GitHub Pages** serves this branch (Settings, Pages: branch `website`, folder `/ (root)`). Whatever is pushed here is public there about a minute later.
+
 - All versions side by side: https://lascar-code.github.io/CRETEGI/phemelo-tamasiga/versions/
+- Two short addresses that forward to version 3: https://lascar-code.github.io/CRETEGI/ and https://lascar-code.github.io/CRETEGI/phemelo-tamasiga/
 
 ## Add a version
 
-Copy the newest folder, for example `v3` to `v4`, and work on the copy. Then add a block for it at the top of `phemelo-tamasiga/versions/index.html`, and change `v3` to `v4` in the two `index.html` files that forward to the current version. Earlier versions stay as they are and keep their addresses.
+Copy the newest folder, for example `v3` to `v4`, and work on the copy. Then add a block for it at the top of `phemelo-tamasiga/versions/index.html`, and upload the new folder to Cloudflare. Earlier versions stay as they are and keep their addresses.
